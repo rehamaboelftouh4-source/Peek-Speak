@@ -138,8 +138,43 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 </head>
 <body class="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
+  <!-- Mandatory Google Sign-In Gate -->
+  <div id="auth-gate-screen" class="fixed inset-0 z-[100] flex items-center justify-center bg-gradient-to-br from-[#0F766E] via-[#0D9488] to-[#134E4A] p-5" dir="rtl">
+    <div class="bg-white/95 backdrop-blur rounded-[2rem] max-w-sm w-full p-7 shadow-2xl border border-white/40 text-center font-ar">
+      <div class="w-20 h-20 mx-auto mb-4 rounded-3xl overflow-hidden shadow-lg border-2 border-teal-100 bg-[#0D9488] flex items-center justify-center">
+        <img src="icon-192.png" alt="Peek &amp; Speak" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+      </div>
+      <h1 class="font-display font-extrabold text-2xl text-slate-900 tracking-tight" dir="ltr">Peek &amp; Speak</h1>
+      <p class="text-sm font-bold text-[#0D9488] mt-1">دوّر، انطق، واحفظ من غير ملل ✨</p>
+      <p class="text-xs text-slate-500 mt-3 leading-relaxed">
+        سجّل دخولك بحساب جوجل عشان تبدأ اللعب وتتحفظ كلماتك وتقدمك على حسابك في أي وقت ومن أي جهاز.
+      </p>
+
+      <div id="auth-gate-loading" class="mt-6 py-3 flex items-center justify-center gap-2 text-xs font-bold text-slate-500">
+        <span class="w-4 h-4 rounded-full border-2 border-[#0D9488] border-t-transparent animate-spin inline-block"></span>
+        <span>جاري التحقق من حسابك...</span>
+      </div>
+
+      <div id="auth-gate-actions" class="hidden mt-6">
+        <button id="gate-google-signin-btn" class="w-full py-3.5 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg transition">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 5.04c1.94 0 3.68.67 5.05 1.98l3.77-3.77C18.54 1.19 15.55 0 12 0 7.31 0 3.25 2.69 1.27 6.61l4.4 3.41C6.71 6.95 9.14 5.04 12 5.04z"/>
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.55-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58l3.72 2.89c2.17-2 3.7-4.95 3.7-8.71z"/>
+            <path fill="#FBBC05" d="M5.67 14.02A7.16 7.16 0 0 1 5.29 12c0-.7.13-1.38.38-2.02L1.27 6.61A11.96 11.96 0 0 0 0 12c0 1.94.46 3.77 1.27 5.39l4.4-3.37z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.72-2.89c-1.08.72-2.45 1.16-4.21 1.16-2.86 0-5.29-1.91-6.33-4.53l-4.4 3.37C3.25 21.31 7.31 24 12 24z"/>
+          </svg>
+          <span>تسجيل الدخول بحساب جوجل</span>
+        </button>
+        <p id="auth-gate-error" class="hidden mt-3 text-xs font-bold text-rose-600 bg-rose-50 rounded-xl p-2.5"></p>
+      </div>
+    </div>
+  </div>
+
 
   <!-- TOP NAVIGATION BAR -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
@@ -192,9 +227,38 @@
         <button id="mute-toggle-btn" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="Toggle Sound Effects">
           <i data-lucide="volume-2" class="w-4 h-4"></i>
         </button>
+        <button id="google-auth-btn" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-teal-50 hover:bg-teal-100 text-[#0D9488] border border-teal-200 text-xs font-bold transition shadow-sm" title="ربط حساب جوجل لحفظ تقدمك">
+          <span id="google-auth-icon" class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-white text-[11px] font-black text-[#0D9488] shadow-xs">G</span>
+          <span id="google-auth-label" class="font-ar max-w-[78px] truncate" dir="rtl">دخول</span>
+        </button>
       </div>
     </div>
   </header>
+  <!-- Google Account Sync Modal -->
+  <div id="google-sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4" dir="rtl">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 font-ar">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-teal-50 text-[#0D9488] flex items-center justify-center font-black text-lg border border-teal-100">☁️</div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-base">حساب جوجل والمزامنة</h3>
+            <p class="text-xs text-slate-500">تقدمك وكلماتك محفوظة تلقائياً</p>
+          </div>
+        </div>
+        <button id="close-sync-modal-btn" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm font-bold">✕</button>
+      </div>
+      <div class="bg-slate-50 rounded-2xl p-3.5 mb-4 border border-slate-100">
+        <p id="sync-user-name" class="font-bold text-slate-800 text-sm">—</p>
+        <p id="sync-user-email" class="text-xs text-slate-500 mt-0.5" dir="ltr">—</p>
+        <p id="sync-status-text" class="text-xs font-bold text-[#0D9488] mt-2">✓ متصل ومزامن مع حسابك</p>
+      </div>
+      <div class="flex flex-col gap-2">
+        <button id="sync-now-btn" class="w-full py-2.5 rounded-xl bg-[#0D9488] hover:bg-teal-700 text-white font-bold text-sm transition">حفظ ومزامنة الآن ☁️</button>
+        <button id="google-signout-btn" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-sm transition">تسجيل الخروج</button>
+      </div>
+    </div>
+  </div>
+
 
   <!-- TOAST CONTAINER -->
   <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs"></div>
@@ -871,7 +935,7 @@
       }
     }
 
-    function saveState() {
+    function saveState(skipCloud) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
@@ -882,6 +946,9 @@
         } catch (_) {}
       }
       updateHUD();
+      if (!skipCloud && typeof scheduleCloudSave === 'function') {
+        scheduleCloudSave();
+      }
     }
 
     // =========================================================================
@@ -2850,7 +2917,270 @@
         renderExamLobby();
       });
 
+      // Google Auth & Sync Controls
+      const authBtn = document.getElementById('google-auth-btn');
+      if (authBtn) {
+        authBtn.addEventListener('click', () => {
+          if (fbCurrentUser) openSyncModal();
+          else handleGoogleSignIn();
+        });
+      }
+      const closeSyncBtn = document.getElementById('close-sync-modal-btn');
+      if (closeSyncBtn) closeSyncBtn.addEventListener('click', closeSyncModal);
+      const syncModal = document.getElementById('google-sync-modal');
+      if (syncModal) {
+        syncModal.addEventListener('click', (e) => {
+          if (e.target === syncModal) closeSyncModal();
+        });
+      }
+      const syncNowBtn = document.getElementById('sync-now-btn');
+      if (syncNowBtn) {
+        syncNowBtn.addEventListener('click', () => {
+          scheduleCloudSave(true);
+          showToast('تم حفظ ومزامنة تقدمك مع جوجل ☁️', 'success');
+          closeSyncModal();
+        });
+      }
+      const gateSigninBtn = document.getElementById('gate-google-signin-btn');
+      if (gateSigninBtn) {
+        gateSigninBtn.addEventListener('click', handleGoogleSignIn);
+      }
+      const signOutBtn = document.getElementById('google-signout-btn');
+      if (signOutBtn) {
+        signOutBtn.addEventListener('click', async () => {
+          if (!fbAuth) return;
+          try {
+            await fbAuth.signOut();
+            state = structuredClone(DEFAULT_STATE);
+            try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+            updateHUD();
+            renderWorldMap();
+            closeSyncModal();
+            showToast('تم تسجيل الخروج بنجاح', 'info');
+          } catch (_) {}
+        });
+      }
+
+      initFirebase();
       switchView('map');
+    }
+
+    // =========================================================================
+    // FIREBASE GOOGLE SIGN-IN & CLOUD SYNC (shared nasmaa-38b52 project)
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDjt6-VWA96SFGrQtDxIViJqwbYNtzV9k0",
+      authDomain: "nasmaa-38b52.firebaseapp.com",
+      projectId: "nasmaa-38b52",
+      storageBucket: "nasmaa-38b52.firebasestorage.app",
+      messagingSenderId: "1060036495390",
+      appId: "1:1060036495390:web:96139b6c4eafae3a21860f"
+    };
+
+    let fbAuth = null;
+    let fbDb = null;
+    let fbCurrentUser = null;
+    let fbCloudLoadedUid = null;
+    let fbSaveTimer = null;
+    let fbInitError = '';
+
+    function getSlimCloudState() {
+      const { customPhotos, ...rest } = state;
+      return rest;
+    }
+
+    function mergeCloudState(cloud) {
+      if (!cloud || typeof cloud !== 'object') return;
+      const rooms = ['kitchen', 'living', 'bedroom', 'bathroom'];
+      const mergedFound = { ...DEFAULT_STATE.foundWords };
+      const mergedStars = { ...DEFAULT_STATE.roomStars };
+      rooms.forEach((r) => {
+        const localArr = Array.isArray(state.foundWords?.[r]) ? state.foundWords[r] : [];
+        const cloudArr = Array.isArray(cloud.foundWords?.[r]) ? cloud.foundWords[r] : [];
+        mergedFound[r] = Array.from(new Set([...localArr, ...cloudArr]));
+        mergedStars[r] = Math.max(Number(state.roomStars?.[r] || 0), Number(cloud.roomStars?.[r] || 0));
+      });
+      const mergedUnlocked = Array.from(new Set([
+        ...(Array.isArray(state.unlockedRooms) ? state.unlockedRooms : ['kitchen']),
+        ...(Array.isArray(cloud.unlockedRooms) ? cloud.unlockedRooms : ['kitchen'])
+      ]));
+
+      state = {
+        ...structuredClone(DEFAULT_STATE),
+        ...cloud,
+        ...state,
+        coins: Math.max(Number(state.coins || 0), Number(cloud.coins || 0)),
+        streak: Math.max(Number(state.streak || 1), Number(cloud.streak || 1)),
+        bestExamScore: Math.max(Number(state.bestExamScore || 0), Number(cloud.bestExamScore || 0)),
+        demoUnlocked: Boolean(state.demoUnlocked || cloud.demoUnlocked),
+        unit2Unlocked: Boolean(state.unit2Unlocked || cloud.unit2Unlocked),
+        unlockedRooms: mergedUnlocked,
+        roomStars: mergedStars,
+        foundWords: mergedFound,
+        customHitboxes: { ...(cloud.customHitboxes || {}), ...(state.customHitboxes || {}) },
+        customPhotos: state.customPhotos || {},
+        examCheckpoint: state.examCheckpoint || cloud.examCheckpoint || null
+      };
+    }
+
+    function setAuthGateState(mode, errorMsg) {
+      const gate = document.getElementById('auth-gate-screen');
+      const loading = document.getElementById('auth-gate-loading');
+      const actions = document.getElementById('auth-gate-actions');
+      const errEl = document.getElementById('auth-gate-error');
+      if (!gate) return;
+      if (mode === 'authenticated') {
+        gate.classList.add('hidden');
+        gate.classList.remove('flex');
+        document.body.style.overflow = '';
+      } else if (mode === 'loading') {
+        gate.classList.remove('hidden');
+        gate.classList.add('flex');
+        if (loading) loading.classList.remove('hidden');
+        if (actions) actions.classList.add('hidden');
+        document.body.style.overflow = 'hidden';
+      } else {
+        gate.classList.remove('hidden');
+        gate.classList.add('flex');
+        if (loading) loading.classList.add('hidden');
+        if (actions) actions.classList.remove('hidden');
+        if (errEl) {
+          if (errorMsg) {
+            errEl.textContent = errorMsg;
+            errEl.classList.remove('hidden');
+          } else {
+            errEl.classList.add('hidden');
+          }
+        }
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function updateGoogleAuthUI(user) {
+      fbCurrentUser = user || null;
+      const label = document.getElementById('google-auth-label');
+      const icon = document.getElementById('google-auth-icon');
+      const nameEl = document.getElementById('sync-user-name');
+      const emailEl = document.getElementById('sync-user-email');
+      if (user) {
+        const firstName = (user.displayName || user.email || 'حسابي').split(' ')[0];
+        if (label) label.textContent = firstName;
+        if (icon) icon.textContent = '☁️';
+        if (nameEl) nameEl.textContent = user.displayName || firstName;
+        if (emailEl) emailEl.textContent = user.email || '';
+        setAuthGateState('authenticated');
+      } else {
+        fbCloudLoadedUid = null;
+        if (label) label.textContent = 'دخول';
+        if (icon) icon.textContent = 'G';
+        setAuthGateState('signed-out');
+      }
+    }
+
+    function scheduleCloudSave(immediate) {
+      if (!fbDb || !fbCurrentUser) return;
+      if (fbSaveTimer) clearTimeout(fbSaveTimer);
+      const doSave = () => {
+        try {
+          fbDb.collection('users').doc(fbCurrentUser.uid).set({
+            peekAndSpeakState: getSlimCloudState(),
+            peekAndSpeakUpdatedAt: Date.now()
+          }, { merge: true }).catch(() => {});
+        } catch (_) {}
+      };
+      if (immediate) doSave();
+      else fbSaveTimer = setTimeout(doSave, 600);
+    }
+
+    async function loadPeekSpeakCloudData(user) {
+      if (!fbDb || !user || fbCloudLoadedUid === user.uid) return;
+      fbCloudLoadedUid = user.uid;
+      try {
+        const doc = await fbDb.collection('users').doc(user.uid).get();
+        const data = doc.exists ? doc.data() : null;
+        if (data && data.peekAndSpeakState) {
+          mergeCloudState(data.peekAndSpeakState);
+          saveState(true);
+          renderWorldMap();
+          if (typeof renderVault === 'function') renderVault();
+          scheduleCloudSave(true);
+          const first = (user.displayName || '').split(' ')[0];
+          showToast(`أهلاً ${first}! تم مزامنة كلماتك وتقدمك من جوجل ☁️`, 'success');
+        } else {
+          scheduleCloudSave(true);
+          const first = (user.displayName || '').split(' ')[0];
+          showToast(`أهلاً ${first}! تم ربط تقدمك بحساب جوجل ☁️`, 'success');
+        }
+      } catch (err) {
+        showToast('تم تسجيل الدخول بجوجل ✓', 'info');
+      }
+    }
+
+    function initFirebase() {
+      try {
+        if (typeof window.firebase === 'undefined') {
+          fbInitError = 'تأكدي من الإنترنت واعملي Refresh للصفحة';
+          setAuthGateState('signed-out', fbInitError);
+          return false;
+        }
+        if (!window.firebase.apps.length) {
+          window.firebase.initializeApp(FIREBASE_CONFIG);
+        }
+        fbAuth = window.firebase.auth();
+        fbDb = window.firebase.firestore();
+        fbInitError = '';
+        fbAuth.onAuthStateChanged((user) => {
+          updateGoogleAuthUI(user);
+          if (user) loadPeekSpeakCloudData(user);
+        });
+        fbAuth.getRedirectResult().catch(() => {});
+        return true;
+      } catch (err) {
+        fbInitError = (err && err.message) ? err.message : 'تعذر الاتصال بـ Firebase';
+        return false;
+      }
+    }
+
+    async function handleGoogleSignIn() {
+      if (!fbAuth) initFirebase();
+      if (!fbAuth) {
+        showToast(fbInitError || 'تأكدي من الإنترنت واعملي تحديث للصفحة', 'amber');
+        return;
+      }
+      try {
+        const provider = new window.firebase.auth.GoogleAuthProvider();
+        await fbAuth.signInWithPopup(provider);
+      } catch (err) {
+        const code = (err && err.code) || '';
+        if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+          try {
+            const provider = new window.firebase.auth.GoogleAuthProvider();
+            await fbAuth.signInWithRedirect(provider);
+            return;
+          } catch (_) {}
+        }
+        if (code !== 'auth/popup-closed-by-user') {
+          const msg = 'تعذر الدخول بجوجل: ' + (code || 'حاولي مرة تانية');
+          setAuthGateState('signed-out', msg);
+          showToast(msg, 'amber');
+        }
+      }
+    }
+
+    function openSyncModal() {
+      const modal = document.getElementById('google-sync-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeSyncModal() {
+      const modal = document.getElementById('google-sync-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
     }
 
     window.addEventListener('DOMContentLoaded', initApp);
