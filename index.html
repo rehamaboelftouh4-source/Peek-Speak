@@ -790,7 +790,11 @@
           </button>
           <button id="sayit-mic-btn" class="px-5 py-3 rounded-2xl bg-[#F43F5E] hover:bg-[#E11D48] text-white font-extrabold text-sm shadow-md transition flex items-center gap-2">
             <i data-lucide="mic" class="w-5 h-5"></i>
-            <span>Tap to Speak</span>
+            <span id="sayit-mic-label">Tap to Speak</span>
+          </button>
+          <button id="sayit-stop-btn" class="hidden px-4 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm shadow-md transition flex items-center gap-2" title="Stop Recording">
+            <span class="w-3.5 h-3.5 rounded-[3px] bg-[#F43F5E] inline-block shrink-0"></span>
+            <span>Stop</span>
           </button>
         </div>
         <p id="sayit-status" class="text-xs font-bold text-slate-600 min-h-[18px]"></p>
@@ -1226,27 +1230,159 @@
       return Math.max(0, Math.round((1 - dist / Math.max(m, n)) * 100));
     }
 
-    function startSpeechRecognition(onResult, onError, onStart) {
+    let activeRecognition = null;
+    let activeRecogTimer = null;
+    let activeRecogFinishFn = null;
+
+    function stopActiveRecognition() {
+      if (activeRecogTimer) { clearTimeout(activeRecogTimer); activeRecogTimer = null; }
+      activeRecogFinishFn = null;
+      if (activeRecognition) {
+        try { activeRecognition.abort(); } catch (_) {}
+        activeRecognition = null;
+      }
+    }
+
+    function finishActiveRecognition() {
+      if (typeof activeRecogFinishFn === 'function') {
+        activeRecogFinishFn();
+      } else {
+        stopActiveRecognition();
+      }
+    }
+
+    function startSpeechRecognition(onResult, onError, onStart, opts = {}) {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
         onError('Speech recognition is not supported in this browser.');
         return null;
       }
+      const manualStop = Boolean(opts && opts.manualStop);
+
+      // Stop any previous session & release TTS audio focus so Android mic works cleanly
+      stopActiveRecognition();
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } catch (_) {}
+
       try {
         const recog = new SR();
-        recog.lang = state.accent;
-        recog.interimResults = false;
-        recog.maxAlternatives = 3;
-        recog.onstart = () => onStart && onStart();
-        recog.onresult = (e) => {
-          const transcripts = Array.from(e.results[0]).map(r => r.transcript);
+        activeRecognition = recog;
+        recog.lang = state.accent || 'en-US';
+        recog.continuous = manualStop;
+        recog.interimResults = true;
+        recog.maxAlternatives = 5;
+
+        let settled = false;
+        let lastTranscripts = [];
+
+        const cleanup = () => {
+          if (activeRecogTimer) { clearTimeout(activeRecogTimer); activeRecogTimer = null; }
+          activeRecogFinishFn = null;
+          activeRecognition = null;
+        };
+
+        const finishSuccess = (transcripts) => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          try { recog.stop(); } catch (_) {}
           onResult(transcripts);
         };
-        recog.onerror = (e) => onError(e.error === 'not-allowed' ? 'Microphone access denied.' : 'Could not hear clearly. Try again!');
+
+        const finishError = (msg) => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          try { recog.stop(); } catch (_) {}
+          onError(msg);
+        };
+
+        activeRecogFinishFn = () => {
+          try { recog.stop(); } catch (_) {}
+          setTimeout(() => {
+            if (!settled) {
+              if (lastTranscripts.length) finishSuccess(lastTranscripts);
+              else finishError('No speech heard — tap the mic and speak clearly.');
+            }
+          }, 250);
+        };
+
+        recog.onstart = () => {
+          if (onStart) onStart();
+        };
+
+        recog.onresult = (e) => {
+          const collected = [];
+          let hasFinal = false;
+          for (let i = 0; i < e.results.length; i++) {
+            const res = e.results[i];
+            if (res.isFinal) hasFinal = true;
+            for (let j = 0; j < res.length; j++) {
+              const t = (res[j].transcript || '').trim();
+              if (t) collected.push(t);
+            }
+          }
+          if (collected.length) {
+            lastTranscripts = Array.from(new Set([...collected, ...lastTranscripts]));
+            const st = document.getElementById('sayit-status');
+            if (st) {
+              st.textContent = manualStop
+                ? `Recording... "${collected[collected.length - 1]}" — tap ■ Stop when done`
+                : `Listening... "${collected[collected.length - 1]}"`;
+            }
+          }
+          if (!manualStop && hasFinal && lastTranscripts.length) {
+            finishSuccess(lastTranscripts);
+          }
+        };
+
+        recog.onerror = (e) => {
+          const code = (e && e.error) || '';
+          if (code === 'aborted') return;
+          if (manualStop && code === 'no-speech' && lastTranscripts.length) {
+            finishSuccess(lastTranscripts);
+            return;
+          }
+          if (code === 'not-allowed' || code === 'service-not-allowed') {
+            finishError('Microphone permission blocked — allow Mic in Chrome site settings.');
+          } else if (code === 'network') {
+            finishError('Network error — check internet connection for voice recognition.');
+          } else if (code === 'no-speech') {
+            finishError('No speech heard — tap the mic and speak clearly.');
+          } else if (code === 'audio-capture') {
+            finishError('No microphone detected on this device.');
+          } else {
+            finishError('Could not hear clearly. Tap to try again!');
+          }
+        };
+
+        recog.onnomatch = () => {
+          if (lastTranscripts.length) finishSuccess(lastTranscripts);
+          else finishError('Could not recognize word — tap again and speak clearly.');
+        };
+
+        recog.onend = () => {
+          if (!settled) {
+            if (lastTranscripts.length) {
+              finishSuccess(lastTranscripts);
+            } else {
+              finishError('No speech heard — tap the mic and speak clearly.');
+            }
+          }
+        };
+
+        // Safety timeout
+        activeRecogTimer = setTimeout(() => {
+          finishActiveRecognition();
+        }, manualStop ? 25000 : 7000);
+
         recog.start();
         return recog;
       } catch (err) {
-        onError('Microphone unavailable in this environment.');
+        activeRecognition = null;
+        activeRecogFinishFn = null;
+        onError('Microphone unavailable — make sure Chrome has Mic permission.');
         return null;
       }
     }
@@ -1928,12 +2064,32 @@
       const arEl = document.getElementById('sayit-word-ar'); if (arEl) { arEl.textContent = ''; arEl.classList.add('hidden'); }
       document.getElementById('sayit-example').textContent = `"${wordObj.exampleSentence}"`;
       document.getElementById('sayit-status').textContent = '';
-      document.getElementById('sayit-mic-btn').classList.remove('mic-listening');
+      if (typeof setSayItRecordingUI === 'function') setSayItRecordingUI(false);
       document.getElementById('sayit-modal').classList.remove('hidden');
       if (window.lucide) lucide.createIcons();
     }
 
+    function setSayItRecordingUI(isRecording) {
+      const btn = document.getElementById('sayit-mic-btn');
+      const label = document.getElementById('sayit-mic-label');
+      const stopBtn = document.getElementById('sayit-stop-btn');
+      if (!btn) return;
+      if (isRecording) {
+        btn.classList.remove('bg-[#F43F5E]', 'hover:bg-[#E11D48]');
+        btn.classList.add('bg-emerald-500', 'hover:bg-emerald-600', 'ring-4', 'ring-emerald-200', 'mic-listening');
+        if (label) label.textContent = 'Recording...';
+        if (stopBtn) stopBtn.classList.remove('hidden');
+      } else {
+        btn.classList.remove('bg-emerald-500', 'hover:bg-emerald-600', 'ring-4', 'ring-emerald-200', 'mic-listening');
+        btn.classList.add('bg-[#F43F5E]', 'hover:bg-[#E11D48]');
+        if (label) label.textContent = 'Tap to Speak';
+        if (stopBtn) stopBtn.classList.add('hidden');
+      }
+    }
+
     function closeSayItModal() {
+      stopActiveRecognition();
+      setSayItRecordingUI(false);
       document.getElementById('sayit-modal').classList.add('hidden');
       currentSayWord = null;
     }
@@ -3023,11 +3179,19 @@
       });
       document.getElementById('sayit-mic-btn').addEventListener('click', () => {
         if (!currentSayWord) return;
-        const btn = document.getElementById('sayit-mic-btn');
+        // If already recording, tapping again finishes recording
+        if (activeRecognition) {
+          finishActiveRecognition();
+          return;
+        }
         const st = document.getElementById('sayit-status');
+        setSayItRecordingUI(true);
+        st.textContent = 'Recording... say the word, then tap ■ Stop';
+        st.className = 'text-xs font-bold text-emerald-600';
+
         startSpeechRecognition(
           (transcripts) => {
-            btn.classList.remove('mic-listening');
+            setSayItRecordingUI(false);
             const best = transcripts.reduce((a, b) => computeSimilarity(a, currentSayWord.en) >= computeSimilarity(b, currentSayWord.en) ? a : b);
             const score = computeSimilarity(best, currentSayWord.en);
             if (score >= 65) {
@@ -3044,16 +3208,20 @@
             }
           },
           (err) => {
-            btn.classList.remove('mic-listening');
+            setSayItRecordingUI(false);
             st.textContent = err;
             st.className = 'text-xs font-bold text-slate-500';
           },
           () => {
-            btn.classList.add('mic-listening');
-            st.textContent = 'Listening... say the word now!';
-            st.className = 'text-xs font-bold text-[#F43F5E]';
-          }
+            setSayItRecordingUI(true);
+            st.textContent = 'Recording... say the word, then tap ■ Stop';
+            st.className = 'text-xs font-bold text-emerald-600';
+          },
+          { manualStop: true }
         );
+      });
+      document.getElementById('sayit-stop-btn').addEventListener('click', () => {
+        finishActiveRecognition();
       });
       document.getElementById('sayit-skip-btn').addEventListener('click', closeSayItModal);
 
