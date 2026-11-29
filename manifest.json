@@ -4,8 +4,8 @@
   "description": "تطبيق تفاعلي لتعلم الإنجليزية — دوّر، انطق، واحفظ من غير ملل",
   "start_url": "./index.html",
   "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
+  "display": "fullscreen",
+  "orientation": "landscape",
   "background_color": "#F8FAFC",
   "theme_color": "#0D9488",
   "icons": [
@@ -21,5 +21,9 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
+  ],
+  "display_override": [
+    "fullscreen",
+    "standalone"
   ]
 }

@@ -141,6 +141,56 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <style id="landscape-cinema-styles">
+    /* Full-width, video-like landscape layout on phones */
+    @media (orientation: landscape) and (max-height: 560px) {
+      header > div {
+        height: 46px !important;
+        max-width: none !important;
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+      }
+      #app-main {
+        max-width: none !important;
+        padding: 6px 10px !important;
+      }
+      #view-game {
+        gap: 6px !important;
+      }
+      #view-game > div:first-child {
+        padding: 6px 10px !important;
+        border-radius: 14px !important;
+      }
+      #scene-viewport {
+        max-height: calc(100dvh - 118px) !important;
+        border-radius: 14px !important;
+      }
+    }
+
+    /* Cinema Fullscreen Mode (hides top header during gameplay so 16:9 scene fills screen like a video) */
+    body.cinema-mode header {
+      display: none !important;
+    }
+    body.cinema-mode #app-main {
+      max-width: none !important;
+      padding: 4px 8px !important;
+    }
+    body.cinema-mode #scene-viewport {
+      max-height: calc(100dvh - 68px) !important;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 12px !important;
+    }
+
+    /* Keep header items cleanly visible on all phone widths */
+    header > div {
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    header > div::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
   <!-- Mandatory Google Sign-In Gate -->
@@ -226,6 +276,9 @@
         <button id="accent-toggle-btn" class="px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition" title="Toggle English Accent (US / UK)">US</button>
         <button id="mute-toggle-btn" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="Toggle Sound Effects">
           <i data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+        <button id="fullscreen-toggle-btn" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition shrink-0" title="ملء الشاشة (وضع الفيديو)">
+          <i data-lucide="maximize" class="w-4 h-4"></i>
         </button>
         <button id="google-auth-btn" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-teal-50 hover:bg-teal-100 text-[#0D9488] border border-teal-200 text-xs font-bold transition shadow-sm" title="ربط حساب جوجل لحفظ تقدمك">
           <span id="google-auth-icon" class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-white text-[11px] font-black text-[#0D9488] shadow-xs">G</span>
@@ -398,6 +451,10 @@
             <button id="zoom-in-btn" class="p-1.5 hover:bg-white rounded-lg text-slate-700 transition" title="Zoom In"><i data-lucide="zoom-in" class="w-3.5 h-3.5"></i></button>
             <button id="zoom-reset-btn" class="p-1.5 hover:bg-white rounded-lg text-slate-700 transition" title="Reset View"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i></button>
           </div>
+          <button id="game-fullscreen-btn" class="px-2.5 py-1.5 rounded-xl bg-[#0D9488] hover:bg-teal-700 text-white font-bold text-xs flex items-center gap-1 shadow-sm transition" title="ملء الشاشة بالعرض زي الفيديو">
+            <i data-lucide="maximize" class="w-3.5 h-3.5"></i>
+            <span class="font-ar" dir="rtl">ملء الشاشة</span>
+          </button>
           <button id="calib-toggle-btn" class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-600 font-bold text-xs flex items-center gap-1 transition" title="Admin / Calibration Mode">
             <i data-lucide="sliders" class="w-3.5 h-3.5"></i>
             <span class="hidden md:inline">Edit Hitboxes / Upload Photo</span>
@@ -2960,6 +3017,70 @@
           } catch (_) {}
         });
       }
+
+      // Fullscreen & Landscape Video Mode Controller
+      async function toggleVideoFullscreen(forceEnter) {
+        const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        const isCinema = document.body.classList.contains('cinema-mode');
+        const shouldEnter = typeof forceEnter === 'boolean' ? forceEnter : !(isFs || isCinema);
+
+        if (shouldEnter) {
+          document.body.classList.add('cinema-mode');
+          try {
+            const el = document.documentElement;
+            if (el.requestFullscreen) await el.requestFullscreen();
+            else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+          } catch (_) {}
+          try {
+            if (screen.orientation && screen.orientation.lock) {
+              await screen.orientation.lock('landscape');
+            }
+          } catch (_) {}
+        } else {
+          document.body.classList.remove('cinema-mode');
+          try {
+            if (document.fullscreenElement && document.exitFullscreen) {
+              await document.exitFullscreen();
+            } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+              await document.webkitExitFullscreen();
+            }
+          } catch (_) {}
+        }
+        updateFullscreenButtons();
+      }
+
+      function updateFullscreenButtons() {
+        const active = Boolean(document.fullscreenElement || document.webkitFullscreenElement || document.body.classList.contains('cinema-mode'));
+        const gBtn = document.getElementById('game-fullscreen-btn');
+        if (gBtn) {
+          const span = gBtn.querySelector('span');
+          if (span) span.textContent = active ? 'تصغير' : 'ملء الشاشة';
+        }
+      }
+
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement) {
+          document.body.classList.remove('cinema-mode');
+        }
+        updateFullscreenButtons();
+      });
+
+      const fsHeaderBtn = document.getElementById('fullscreen-toggle-btn');
+      if (fsHeaderBtn) fsHeaderBtn.addEventListener('click', () => toggleVideoFullscreen());
+      const fsGameBtn = document.getElementById('game-fullscreen-btn');
+      if (fsGameBtn) fsGameBtn.addEventListener('click', () => toggleVideoFullscreen());
+
+      // Auto-try landscape orientation lock on first tap inside the installed app
+      let orientationTried = false;
+      document.addEventListener('click', () => {
+        if (orientationTried) return;
+        orientationTried = true;
+        try {
+          if (screen.orientation && screen.orientation.lock && window.matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches) {
+            screen.orientation.lock('landscape').catch(() => {});
+          }
+        } catch (_) {}
+      }, { passive: true });
 
       initFirebase();
       switchView('map');
