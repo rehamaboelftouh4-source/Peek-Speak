@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Peek &amp; Speak — دوّر وانطق | Interactive English Learning</title>
+  <title>Peek &amp; Speak | Interactive English Learning</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -262,20 +262,20 @@
 </head>
 <body class="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
   <!-- Mandatory Google Sign-In Gate -->
-  <div id="auth-gate-screen" class="fixed inset-0 z-[100] flex items-center justify-center bg-gradient-to-br from-[#0F766E] via-[#0D9488] to-[#134E4A] p-5" dir="rtl">
+  <div id="auth-gate-screen" class="fixed inset-0 z-[100] flex items-center justify-center bg-gradient-to-br from-[#0F766E] via-[#0D9488] to-[#134E4A] p-5" dir="ltr">
     <div class="bg-white/95 backdrop-blur rounded-[2rem] max-w-sm w-full p-7 shadow-2xl border border-white/40 text-center font-ar">
       <div class="w-20 h-20 mx-auto mb-4 rounded-3xl overflow-hidden shadow-lg border-2 border-teal-100 bg-[#0D9488] flex items-center justify-center">
         <img src="icon-192.png" alt="Peek &amp; Speak" class="w-full h-full object-cover" onerror="this.style.display='none'" />
       </div>
       <h1 class="font-display font-extrabold text-2xl text-slate-900 tracking-tight" dir="ltr">Peek &amp; Speak</h1>
-      <p class="text-sm font-bold text-[#0D9488] mt-1">دوّر، انطق، واحفظ من غير ملل ✨</p>
+      <p class="text-sm font-bold text-[#0D9488] mt-1">Find It. Say It. Own It. ✨</p>
       <p class="text-xs text-slate-500 mt-3 leading-relaxed">
-        سجّل دخولك بحساب جوجل عشان تبدأ اللعب وتتحفظ كلماتك وتقدمك على حسابك في أي وقت ومن أي جهاز.
+        Sign in with Google to start playing and automatically save your progress across all devices.
       </p>
 
       <div id="auth-gate-loading" class="mt-6 py-3 flex items-center justify-center gap-2 text-xs font-bold text-slate-500">
         <span class="w-4 h-4 rounded-full border-2 border-[#0D9488] border-t-transparent animate-spin inline-block"></span>
-        <span>جاري التحقق من حسابك...</span>
+        <span>Checking your account...</span>
       </div>
 
       <div id="auth-gate-actions" class="hidden mt-6">
@@ -286,7 +286,7 @@
             <path fill="#FBBC05" d="M5.67 14.02A7.16 7.16 0 0 1 5.29 12c0-.7.13-1.38.38-2.02L1.27 6.61A11.96 11.96 0 0 0 0 12c0 1.94.46 3.77 1.27 5.39l4.4-3.37z"/>
             <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.72-2.89c-1.08.72-2.45 1.16-4.21 1.16-2.86 0-5.29-1.91-6.33-4.53l-4.4 3.37C3.25 21.31 7.31 24 12 24z"/>
           </svg>
-          <span>تسجيل الدخول بحساب جوجل</span>
+          <span>Continue with Google</span>
         </button>
         <p id="auth-gate-error" class="hidden mt-3 text-xs font-bold text-rose-600 bg-rose-50 rounded-xl p-2.5"></p>
       </div>
@@ -305,7 +305,7 @@
         <div class="leading-tight">
           <div class="flex items-center gap-1.5">
             <span class="font-display font-bold text-lg sm:text-xl text-slate-900 tracking-tight">Peek &amp; Speak</span>
-            <span class="font-ar font-bold text-xs sm:text-sm text-[#0D9488] bg-teal-50 px-2 py-0.5 rounded-full hidden xs:inline-block" dir="rtl">دوّر وانطق</span>
+            
           </div>
           <p class="text-[11px] text-slate-500 hidden md:block">Find It. Say It. Own It.</p>
         </div>
@@ -345,25 +345,25 @@
         <button id="mute-toggle-btn" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="Toggle Sound Effects">
           <i data-lucide="volume-2" class="w-4 h-4"></i>
         </button>
-        <button id="fullscreen-toggle-btn" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition shrink-0" title="ملء الشاشة (وضع الفيديو)">
+        <button id="fullscreen-toggle-btn" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition shrink-0" title="Fullscreen Video Mode">
           <i data-lucide="maximize" class="w-4 h-4"></i>
         </button>
-        <button id="google-auth-btn" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-teal-50 hover:bg-teal-100 text-[#0D9488] border border-teal-200 text-xs font-bold transition shadow-sm" title="ربط حساب جوجل لحفظ تقدمك">
+        <button id="google-auth-btn" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-teal-50 hover:bg-teal-100 text-[#0D9488] border border-teal-200 text-xs font-bold transition shadow-sm" title="Sign in with Google to sync progress">
           <span id="google-auth-icon" class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-white text-[11px] font-black text-[#0D9488] shadow-xs">G</span>
-          <span id="google-auth-label" class="font-ar max-w-[78px] truncate" dir="rtl">دخول</span>
+          <span id="google-auth-label" class="max-w-[78px] truncate">Sign In</span>
         </button>
       </div>
     </div>
   </header>
   <!-- Google Account Sync Modal -->
-  <div id="google-sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4" dir="rtl">
+  <div id="google-sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4" dir="ltr">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 font-ar">
       <div class="flex items-center justify-between mb-4">
         <div class="flex items-center gap-2.5">
           <div class="w-10 h-10 rounded-2xl bg-teal-50 text-[#0D9488] flex items-center justify-center font-black text-lg border border-teal-100">☁️</div>
           <div>
-            <h3 class="font-bold text-slate-900 text-base">حساب جوجل والمزامنة</h3>
-            <p class="text-xs text-slate-500">تقدمك وكلماتك محفوظة تلقائياً</p>
+            <h3 class="font-bold text-slate-900 text-base">Google Account &amp; Sync</h3>
+            <p class="text-xs text-slate-500">Your progress is saved automatically</p>
           </div>
         </div>
         <button id="close-sync-modal-btn" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm font-bold">✕</button>
@@ -371,11 +371,11 @@
       <div class="bg-slate-50 rounded-2xl p-3.5 mb-4 border border-slate-100">
         <p id="sync-user-name" class="font-bold text-slate-800 text-sm">—</p>
         <p id="sync-user-email" class="text-xs text-slate-500 mt-0.5" dir="ltr">—</p>
-        <p id="sync-status-text" class="text-xs font-bold text-[#0D9488] mt-2">✓ متصل ومزامن مع حسابك</p>
+        <p id="sync-status-text" class="text-xs font-bold text-[#0D9488] mt-2">✓ Connected &amp; synced to cloud</p>
       </div>
       <div class="flex flex-col gap-2">
-        <button id="sync-now-btn" class="w-full py-2.5 rounded-xl bg-[#0D9488] hover:bg-teal-700 text-white font-bold text-sm transition">حفظ ومزامنة الآن ☁️</button>
-        <button id="google-signout-btn" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-sm transition">تسجيل الخروج</button>
+        <button id="sync-now-btn" class="w-full py-2.5 rounded-xl bg-[#0D9488] hover:bg-teal-700 text-white font-bold text-sm transition">Sync Now ☁️</button>
+        <button id="google-signout-btn" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-sm transition">Sign Out</button>
       </div>
     </div>
   </div>
@@ -403,7 +403,7 @@
               Find It. Say It. Own It.
             </h1>
             <p class="font-ar text-base sm:text-lg text-teal-100 font-semibold" dir="rtl">
-              دوّر، انطق، واحفظ من غير ملل — استكشف غرف حقيقية، انطق الكلمات، واجتز امتحان الوحدة!
+              Explore real rooms, find every hidden object, speak the words aloud, and master each unit!
             </p>
           </div>
           <div class="bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-4 min-w-[240px] space-y-2.5">
@@ -433,7 +433,7 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full bg-teal-100 text-[#0D9488] text-xs font-extrabold uppercase">Unit 1 • Unlocked</span>
-              <span class="font-ar text-sm font-bold text-slate-500" dir="rtl">الوحدة الأولى: المنزل (120 كلمة)</span>
+              <span class="font-ar text-sm font-bold text-slate-500" dir="rtl">Unit 1: The House (120 Words)</span>
             </div>
             <h2 class="font-display text-2xl font-bold text-slate-900 mt-0.5">The House</h2>
           </div>
@@ -457,7 +457,7 @@
                 <span id="boss-exam-badge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600">🔒 Complete 4 Rooms</span>
               </div>
               <p class="text-xs sm:text-sm text-slate-600 mt-0.5">6 interactive test formats • Pass with ≥70% to earn your Certificate &amp; unlock Unit 2.</p>
-              <p class="font-ar text-xs text-slate-500 font-semibold mt-0.5" dir="rtl">امتحان شامل للوحدة الأولى بنظام حفظ التقدم (Checkpoints) وشهادة إتمام</p>
+              
             </div>
           </div>
           <button id="map-open-exam-btn" class="w-full sm:w-auto px-5 py-2.5 rounded-xl font-extrabold text-sm shadow transition flex items-center justify-center gap-2 bg-[#0D9488] hover:bg-[#0F766E] text-white shrink-0">
@@ -472,7 +472,7 @@
         <div class="flex items-center justify-between">
           <div>
             <h2 class="font-display text-xl font-bold text-slate-900">World Map — Upcoming Units</h2>
-            <p class="font-ar text-xs text-slate-500 font-semibold" dir="rtl">خريطة الوحدات القادمة (الوحدات 2 إلى 10)</p>
+            
           </div>
         </div>
         <div id="upcoming-units-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
@@ -490,7 +490,7 @@
           <div>
             <div class="flex items-center gap-2">
               <h2 id="game-room-title" class="font-display font-bold text-base sm:text-lg text-slate-900 leading-tight">The Messy Kitchen</h2>
-              <span id="game-room-ar" class="font-ar text-xs font-bold text-[#0D9488] bg-teal-50 px-2 py-0.5 rounded-full" dir="rtl">المطبخ</span>
+              <span id="game-room-ar" class="hidden"></span>
             </div>
             <div class="flex items-center gap-2 text-xs text-slate-500 font-semibold">
               <span id="game-found-counter">Found: 0 / 30</span>
@@ -519,9 +519,9 @@
             <button id="zoom-in-btn" class="p-1.5 hover:bg-white rounded-lg text-slate-700 transition" title="Zoom In"><i data-lucide="zoom-in" class="w-3.5 h-3.5"></i></button>
             <button id="zoom-reset-btn" class="p-1.5 hover:bg-white rounded-lg text-slate-700 transition" title="Reset View"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i></button>
           </div>
-          <button id="game-fullscreen-btn" class="px-2.5 py-1.5 rounded-xl bg-[#0D9488] hover:bg-teal-700 text-white font-bold text-xs flex items-center gap-1 shadow-sm transition" title="ملء الشاشة بالعرض زي الفيديو">
+          <button id="game-fullscreen-btn" class="px-2.5 py-1.5 rounded-xl bg-[#0D9488] hover:bg-teal-700 text-white font-bold text-xs flex items-center gap-1 shadow-sm transition" title="Fullscreen Landscape Mode">
             <i data-lucide="maximize" class="w-3.5 h-3.5"></i>
-            <span class="font-ar" dir="rtl">ملء الشاشة</span>
+            <span>Fullscreen</span>
           </button>
           <button id="calib-toggle-btn" class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-600 font-bold text-xs flex items-center gap-1 transition" title="Admin / Calibration Mode">
             <i data-lucide="sliders" class="w-3.5 h-3.5"></i>
@@ -562,7 +562,7 @@
             <div class="flex items-center justify-between mb-2">
               <div class="flex items-center gap-2">
                 <span class="text-xs font-extrabold uppercase tracking-wide text-slate-500">Find These 4 Items</span>
-                <span class="font-ar text-xs font-bold text-[#0D9488]" dir="rtl">ابحث عن هذه الكلمات</span>
+                
               </div>
               <div class="w-28 sm:w-40 h-2 bg-slate-100 rounded-full overflow-hidden">
                 <div id="game-progress-bar" class="h-full bg-[#0D9488] rounded-full transition-all duration-300" style="width: 0%"></div>
@@ -642,9 +642,9 @@
         <div>
           <div class="flex items-center gap-2">
             <h2 class="font-display text-2xl font-bold text-slate-900">My Word Vault</h2>
-            <span class="font-ar text-sm font-bold text-[#0D9488] bg-teal-50 px-2.5 py-0.5 rounded-full" dir="rtl">قاموسي الشخصي</span>
+            
           </div>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Every discovered word is saved here with pronunciation, Arabic meaning, and example sentences.</p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Every discovered word is saved here with pronunciation and example sentences.</p>
         </div>
         <div class="flex items-center gap-2">
           <button id="vault-scope-discovered" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition bg-[#0D9488] text-white">Discovered (<span id="vault-disc-count">0</span>)</button>
@@ -679,7 +679,7 @@
             <div class="space-y-1.5">
               <span class="inline-block px-3 py-1 rounded-full bg-[#F59E0B] text-slate-950 text-xs font-extrabold">UNIT 1 FINAL CHALLENGE</span>
               <h2 class="font-display text-2xl sm:text-3xl font-bold">The House — Boss Exam</h2>
-              <p class="font-ar text-sm sm:text-base text-teal-100" dir="rtl">اختبار شامل بـ 6 أنماط تفاعلية (تحدث، استماع، إكمال جمل، ترتيب، اكتشاف الخطأ، ومطابقة سريعة)</p>
+              
             </div>
             <div id="exam-lock-controls" class="shrink-0"></div>
           </div>
@@ -711,7 +711,7 @@
                 <span class="text-xs font-bold text-slate-400">15 Questions</span>
               </div>
               <h3 class="font-display text-xl font-bold text-slate-900">Quick Exam</h3>
-              <p class="font-ar text-xs font-bold text-[#0D9488]" dir="rtl">الامتحان السريع (15 سؤال • 15 دقيقة)</p>
+              
               <p class="text-sm text-slate-600">Covers all 6 question formats across the 4 rooms of Unit 1. Ideal for a fast skill check.</p>
             </div>
             <button id="start-quick-exam-btn" class="w-full py-3 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white font-extrabold text-sm shadow transition">Start Quick Exam</button>
@@ -724,7 +724,7 @@
                 <span class="text-xs font-bold text-slate-400">54 Questions</span>
               </div>
               <h3 class="font-display text-xl font-bold text-slate-900">Grand Challenge Exam</h3>
-              <p class="font-ar text-xs font-bold text-amber-600" dir="rtl">التحدي الكبير (54 سؤال • حفظ تلقائي للتقدم)</p>
+              
               <p class="text-sm text-slate-600">Deep mastery assessment with auto-saved Checkpoints after every question so you can pause and resume anytime.</p>
             </div>
             <button id="start-grand-exam-btn" class="w-full py-3 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-slate-950 font-extrabold text-sm shadow transition">Start Grand Challenge</button>
@@ -779,7 +779,7 @@
       </div>
       <div>
         <h3 id="sayit-word-en" class="font-display text-3xl font-bold text-slate-900">Fridge</h3>
-        <p id="sayit-word-ar" class="font-ar text-lg font-bold text-[#0D9488]" dir="rtl">الثلاجة</p>
+        
         <p id="sayit-example" class="text-xs text-slate-500 mt-1.5 italic">"Please put the milk back in the fridge."</p>
       </div>
       <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 space-y-2.5">
@@ -829,170 +829,170 @@
         id: 'kitchen',
         levelNum: 1,
         nameEn: 'The Messy Kitchen',
-        nameAr: 'المطبخ الفوضوي',
+        nameAr: '',
         icon: 'utensils',
         words: [
-          { en: 'Fridge', ar: 'الثلاجة', exampleSentence: 'Please put the fresh milk back in the fridge.', x: 10, y: 7, width: 23, height: 90 },
-          { en: 'Stove', ar: 'البوتاجاز', exampleSentence: 'Be careful because the stove is still very hot.', x: 81, y: 48, width: 19, height: 18 },
-          { en: 'Oven', ar: 'الفرن', exampleSentence: 'She baked a delicious chocolate cake in the oven.', x: 80, y: 58, width: 19, height: 25 },
-          { en: 'Microwave', ar: 'الميكروويف', exampleSentence: 'I heated my lunch in the microwave for two minutes.', x: 86, y: 7, width: 14, height: 22 },
-          { en: 'Dishwasher', ar: 'غسالة الأطباق', exampleSentence: 'Load the dirty plates into the dishwasher after dinner.', x: 63, y: 52, width: 13, height: 35 },
-          { en: 'Pot', ar: 'حلة', exampleSentence: 'The soup is simmering slowly in the large metal pot.', x: 88, y: 44, width: 8, height: 9 },
-          { en: 'Pan', ar: 'مقلاة', exampleSentence: 'Fry the eggs in a non-stick pan with a little butter.', x: 92, y: 52, width: 8, height: 8 },
-          { en: 'Cutting board', ar: 'لوح التقطيع', exampleSentence: 'Chop the onions on the wooden cutting board.', x: 55, y: 30, width: 9, height: 15 },
-          { en: 'Rolling pin', ar: 'نشابة العجين', exampleSentence: 'Use the rolling pin to flatten the pizza dough.', x: 75, y: 44, width: 8, height: 7 },
-          { en: 'Grater', ar: 'مبشرة', exampleSentence: 'Shred the cheddar cheese with a metal grater.', x: 72, y: 35, width: 4, height: 10 },
-          { en: 'Blender', ar: 'الخلاط', exampleSentence: 'Make a mango smoothie in the blender.', x: 75, y: 29, width: 5, height: 16 },
-          { en: 'Toaster', ar: 'محمصة الخبز', exampleSentence: 'Pop two slices of bread into the toaster for breakfast.', x: 33, y: 38, width: 4, height: 12 },
-          { en: 'Kettle', ar: 'غلاية المياه', exampleSentence: 'Boil some water in the electric kettle for tea.', x: 36, y: 37, width: 5, height: 12 },
-          { en: 'Coffee maker', ar: 'ماكينة القهوة', exampleSentence: 'The coffee maker brews a fresh pot every morning.', x: 39, y: 31, width: 7, height: 18 },
-          { en: 'Plate', ar: 'طبق', exampleSentence: 'Place the warm pasta on a clean white plate.', x: 57, y: 32, width: 10, height: 14 },
-          { en: 'Bowl', ar: 'سلطانية', exampleSentence: 'I ate a bowl of cereal before leaving for work.', x: 83, y: 76, width: 10, height: 10 },
-          { en: 'Cup', ar: 'كوب', exampleSentence: 'Would you like a hot cup of coffee?', x: 35, y: 46, width: 6, height: 8 },
-          { en: 'Spoon', ar: 'ملعقة', exampleSentence: 'Stir the sugar into your tea with a spoon.', x: 63, y: 45, width: 6, height: 5 },
-          { en: 'Fork', ar: 'شوكة', exampleSentence: 'Use a fork to eat your salad neatly.', x: 60, y: 47, width: 6, height: 5 },
-          { en: 'Knife', ar: 'سكين', exampleSentence: 'Keep the sharp kitchen knife safely in the block.', x: 70, y: 30, width: 4, height: 12 },
-          { en: 'Spatula', ar: 'سباتيولا', exampleSentence: 'Flip the pancakes gently with a spatula.', x: 65, y: 29, width: 5, height: 12 },
-          { en: 'Whisk', ar: 'مضرب سلك', exampleSentence: 'Beat the eggs quickly using a wire whisk.', x: 68, y: 30, width: 4, height: 11 },
-          { en: 'Colander', ar: 'مصفاة', exampleSentence: 'Drain the boiled pasta in the colander.', x: 60, y: 40, width: 5, height: 7 },
-          { en: 'Oven mitts', ar: 'قفازات الفرن', exampleSentence: 'Always wear oven mitts before touching a hot tray.', x: 0, y: 26, width: 7, height: 22 },
-          { en: 'Apron', ar: 'مريلة المطبخ', exampleSentence: 'Tie on your apron so your shirt stays clean.', x: 4, y: 18, width: 9, height: 72 },
-          { en: 'Sink', ar: 'الحوض', exampleSentence: 'Rinse the vegetables under cold water in the sink.', x: 41, y: 45, width: 22, height: 11 },
-          { en: 'Trash can', ar: 'سلة المهملات', exampleSentence: 'Throw the empty cartons into the trash can.', x: 35, y: 78, width: 12, height: 22 },
-          { en: 'Sponge', ar: 'إسفنجة', exampleSentence: 'Scrub the greasy pan with a soapy sponge.', x: 41, y: 49, width: 5, height: 5 },
-          { en: 'Dish soap', ar: 'صابون الأطباق', exampleSentence: 'Add a drop of green dish soap to the water.', x: 52, y: 37, width: 4, height: 11 },
-          { en: 'Kitchen towel', ar: 'فوطة المطبخ', exampleSentence: 'Dry your wet hands with the kitchen towel.', x: 50, y: 60, width: 7, height: 23 }
+          { en: 'Cup', ar: '', exampleSentence: 'Would you like a hot cup of coffee?', x: 35, y: 46, width: 6, height: 8 },
+          { en: 'Plate', ar: '', exampleSentence: 'Place the warm pasta on a clean white plate.', x: 57, y: 32, width: 10, height: 14 },
+          { en: 'Spoon', ar: '', exampleSentence: 'Stir the sugar into your tea with a spoon.', x: 63, y: 45, width: 6, height: 5 },
+          { en: 'Fork', ar: '', exampleSentence: 'Use a fork to eat your salad neatly.', x: 60, y: 47, width: 6, height: 5 },
+          { en: 'Knife', ar: '', exampleSentence: 'Keep the sharp kitchen knife safely in the block.', x: 70, y: 30, width: 4, height: 12 },
+          { en: 'Bowl', ar: '', exampleSentence: 'I ate a bowl of cereal before leaving for work.', x: 83, y: 76, width: 10, height: 10 },
+          { en: 'Pot', ar: '', exampleSentence: 'The soup is simmering slowly in the large metal pot.', x: 88, y: 44, width: 8, height: 9 },
+          { en: 'Pan', ar: '', exampleSentence: 'Fry the eggs in a non-stick pan with a little butter.', x: 92, y: 52, width: 8, height: 8 },
+          { en: 'Sink', ar: '', exampleSentence: 'Rinse the vegetables under cold water in the sink.', x: 41, y: 45, width: 22, height: 11 },
+          { en: 'Oven', ar: '', exampleSentence: 'She baked a delicious chocolate cake in the oven.', x: 80, y: 58, width: 19, height: 25 },
+          { en: 'Fridge', ar: '', exampleSentence: 'Please put the fresh milk back in the fridge.', x: 10, y: 7, width: 23, height: 90 },
+          { en: 'Stove', ar: '', exampleSentence: 'Be careful because the stove is still very hot.', x: 81, y: 48, width: 19, height: 18 },
+          { en: 'Kettle', ar: '', exampleSentence: 'Boil some water in the electric kettle for tea.', x: 36, y: 37, width: 5, height: 12 },
+          { en: 'Toaster', ar: '', exampleSentence: 'Pop two slices of bread into the toaster for breakfast.', x: 33, y: 38, width: 4, height: 12 },
+          { en: 'Sponge', ar: '', exampleSentence: 'Scrub the greasy pan with a soapy sponge.', x: 41, y: 49, width: 5, height: 5 },
+          { en: 'Apron', ar: '', exampleSentence: 'Tie on your apron so your shirt stays clean.', x: 4, y: 18, width: 9, height: 72 },
+          { en: 'Microwave', ar: '', exampleSentence: 'I heated my lunch in the microwave for two minutes.', x: 86, y: 7, width: 14, height: 22 },
+          { en: 'Blender', ar: '', exampleSentence: 'Make a mango smoothie in the blender.', x: 75, y: 29, width: 5, height: 16 },
+          { en: 'Dish soap', ar: '', exampleSentence: 'Add a drop of green dish soap to the water.', x: 52, y: 37, width: 4, height: 11 },
+          { en: 'Trash can', ar: '', exampleSentence: 'Throw the empty cartons into the trash can.', x: 35, y: 78, width: 12, height: 22 },
+          { en: 'Coffee maker', ar: '', exampleSentence: 'The coffee maker brews a fresh pot every morning.', x: 39, y: 31, width: 7, height: 18 },
+          { en: 'Dishwasher', ar: '', exampleSentence: 'Load the dirty plates into the dishwasher after dinner.', x: 63, y: 52, width: 13, height: 35 },
+          { en: 'Kitchen towel', ar: '', exampleSentence: 'Dry your wet hands with the kitchen towel.', x: 50, y: 60, width: 7, height: 23 },
+          { en: 'Cutting board', ar: '', exampleSentence: 'Chop the onions on the wooden cutting board.', x: 55, y: 30, width: 9, height: 15 },
+          { en: 'Oven mitts', ar: '', exampleSentence: 'Always wear oven mitts before touching a hot tray.', x: 0, y: 26, width: 7, height: 22 },
+          { en: 'Rolling pin', ar: '', exampleSentence: 'Use the rolling pin to flatten the pizza dough.', x: 75, y: 44, width: 8, height: 7 },
+          { en: 'Grater', ar: '', exampleSentence: 'Shred the cheddar cheese with a metal grater.', x: 72, y: 35, width: 4, height: 10 },
+          { en: 'Spatula', ar: '', exampleSentence: 'Flip the pancakes gently with a spatula.', x: 65, y: 29, width: 5, height: 12 },
+          { en: 'Whisk', ar: '', exampleSentence: 'Beat the eggs quickly using a wire whisk.', x: 68, y: 30, width: 4, height: 11 },
+          { en: 'Colander', ar: '', exampleSentence: 'Drain the boiled pasta in the colander.', x: 60, y: 40, width: 5, height: 7 }
         ]
       },
       {
         id: 'living',
         levelNum: 2,
         nameEn: 'The Living Room',
-        nameAr: 'غرفة المعيشة',
+        nameAr: '',
         icon: 'sofa',
         words: [
-          { en: 'Sofa', ar: 'كنبة', exampleSentence: 'We relaxed on the soft sofa to watch a movie.', x: 8, y: 31, width: 38, height: 50 },
-          { en: 'Rug', ar: 'سجادة', exampleSentence: 'The patterned rug makes the living room feel cozy.', x: 25, y: 52, width: 49, height: 47 },
-          { en: 'Curtain', ar: 'ستارة', exampleSentence: 'Close the curtain to block the afternoon sun.', x: 1, y: 0, width: 14, height: 60 },
-          { en: 'Armchair', ar: 'كرسي بذراعين', exampleSentence: 'Grandpa loves reading in his favorite armchair.', x: 0, y: 80, width: 27, height: 20 },
-          { en: 'TV', ar: 'تلفزيون', exampleSentence: 'Turn on the TV to watch the football match.', x: 79, y: 29, width: 11, height: 32 },
-          { en: 'Remote control', ar: 'ريموت كنترول', exampleSentence: 'Pass me the remote control to lower the volume.', x: 79, y: 58, width: 6, height: 4 },
-          { en: 'Cushion', ar: 'خدادية', exampleSentence: 'Put a colorful cushion behind your back.', x: 35, y: 35, width: 9, height: 12 },
-          { en: 'Blanket', ar: 'بطانية', exampleSentence: 'Cover yourself with the knitted blanket if you feel cold.', x: 11, y: 40, width: 14, height: 16 },
-          { en: 'Lamp', ar: 'أباجورة', exampleSentence: 'Switch on the floor lamp when it gets dark.', x: 0, y: 26, width: 10, height: 36 },
-          { en: 'Bookshelf', ar: 'مكتبة كتب', exampleSentence: 'The wooden bookshelf is packed with novels and photos.', x: 67, y: 5, width: 16, height: 47 },
-          { en: 'Picture frame', ar: 'برواز صور', exampleSentence: 'We hung a family photo in a black picture frame.', x: 87, y: 3, width: 12, height: 25 },
-          { en: 'Houseplant', ar: 'نبات منزلي', exampleSentence: 'Remember to water the green houseplant once a week.', x: 36, y: 15, width: 8, height: 21 },
-          { en: 'Toys', ar: 'ألعاب أطفال', exampleSentence: 'The kids left their colorful toys scattered on the rug.', x: 60, y: 61, width: 13, height: 25 },
-          { en: 'Magazine', ar: 'مجلة', exampleSentence: 'She flipped through a travel magazine on the table.', x: 48, y: 49, width: 7, height: 8 },
-          { en: 'Keys', ar: 'مفاتيح', exampleSentence: 'I always leave my house keys on the coffee table.', x: 42, y: 64, width: 5, height: 5 },
-          { en: 'Clock', ar: 'ساعة حائط', exampleSentence: 'Glance at the wall clock to check the time.', x: 37, y: 2, width: 4, height: 9 },
-          { en: 'Coffee table', ar: 'طاولة القهوة', exampleSentence: 'Set your drinks gently on the wooden coffee table.', x: 40, y: 49, width: 19, height: 37 },
-          { en: 'Fan', ar: 'مروحة', exampleSentence: 'Turn on the standing fan during hot summer days.', x: 59, y: 23, width: 7, height: 28 },
-          { en: 'Tissue box', ar: 'علبة مناديل', exampleSentence: 'Grab a tissue from the tissue box on the table.', x: 54, y: 48, width: 5, height: 8 },
-          { en: 'Trash bin', ar: 'سلة قمامة', exampleSentence: 'Drop the paper wrapper into the small trash bin.', x: 46, y: 30, width: 5, height: 8 },
-          { en: 'Shoes', ar: 'أحذية', exampleSentence: 'Please take off your shoes by the front door.', x: 50, y: 35, width: 10, height: 13 },
-          { en: 'Jacket', ar: 'جاكيت', exampleSentence: 'He draped his dark jacket over the armchair.', x: 0, y: 55, width: 16, height: 44 },
-          { en: 'Bag', ar: 'حقيبة', exampleSentence: 'Her brown leather bag is sitting beside the sofa.', x: 21, y: 80, width: 10, height: 16 },
-          { en: 'Hat', ar: 'قبعة', exampleSentence: 'Wear a hat when you walk outside in the sun.', x: 8, y: 63, width: 7, height: 10 },
-          { en: 'Glasses', ar: 'نظارة', exampleSentence: 'I need my reading glasses to read the small print.', x: 48, y: 62, width: 5, height: 5 },
-          { en: 'Coaster', ar: 'قاعدة أكواب', exampleSentence: 'Use a coaster so your mug does not stain the wood.', x: 44, y: 61, width: 4, height: 4 },
-          { en: 'Speaker', ar: 'سماعة بلوتوث', exampleSentence: 'Connect your phone to the Bluetooth speaker for music.', x: 76, y: 45, width: 5, height: 6 },
-          { en: 'Charger', ar: 'شاحن', exampleSentence: 'Plug your phone into the charger before the battery dies.', x: 12, y: 70, width: 8, height: 13 },
-          { en: 'DVD case', ar: 'علبة DVD', exampleSentence: 'Put the movie disc back inside its DVD case.', x: 83, y: 60, width: 8, height: 8 },
-          { en: 'Newspaper', ar: 'جريدة', exampleSentence: 'He reads the morning newspaper with his coffee.', x: 46, y: 55, width: 7, height: 7 }
+          { en: 'TV', ar: '', exampleSentence: 'Turn on the TV to watch the football match.', x: 79, y: 29, width: 11, height: 32 },
+          { en: 'Bag', ar: '', exampleSentence: 'Her brown leather bag is sitting beside the sofa.', x: 21, y: 80, width: 10, height: 16 },
+          { en: 'Hat', ar: '', exampleSentence: 'Wear a hat when you walk outside in the sun.', x: 8, y: 63, width: 7, height: 10 },
+          { en: 'Fan', ar: '', exampleSentence: 'Turn on the standing fan during hot summer days.', x: 59, y: 23, width: 7, height: 28 },
+          { en: 'Rug', ar: '', exampleSentence: 'The patterned rug makes the living room feel cozy.', x: 25, y: 52, width: 49, height: 47 },
+          { en: 'Lamp', ar: '', exampleSentence: 'Switch on the floor lamp when it gets dark.', x: 0, y: 26, width: 10, height: 36 },
+          { en: 'Keys', ar: '', exampleSentence: 'I always leave my house keys on the coffee table.', x: 42, y: 64, width: 5, height: 5 },
+          { en: 'Sofa', ar: '', exampleSentence: 'We relaxed on the soft sofa to watch a movie.', x: 8, y: 31, width: 38, height: 50 },
+          { en: 'Toys', ar: '', exampleSentence: 'The kids left their colorful toys scattered on the rug.', x: 60, y: 61, width: 13, height: 25 },
+          { en: 'Clock', ar: '', exampleSentence: 'Glance at the wall clock to check the time.', x: 37, y: 2, width: 4, height: 9 },
+          { en: 'Shoes', ar: '', exampleSentence: 'Please take off your shoes by the front door.', x: 50, y: 35, width: 10, height: 13 },
+          { en: 'Jacket', ar: '', exampleSentence: 'He draped his dark jacket over the armchair.', x: 0, y: 55, width: 16, height: 44 },
+          { en: 'Glasses', ar: '', exampleSentence: 'I need my reading glasses to read the small print.', x: 48, y: 62, width: 5, height: 5 },
+          { en: 'Curtain', ar: '', exampleSentence: 'Close the curtain to block the afternoon sun.', x: 1, y: 0, width: 14, height: 60 },
+          { en: 'Blanket', ar: '', exampleSentence: 'Cover yourself with the knitted blanket if you feel cold.', x: 11, y: 40, width: 14, height: 16 },
+          { en: 'Speaker', ar: '', exampleSentence: 'Connect your phone to the Bluetooth speaker for music.', x: 76, y: 45, width: 5, height: 6 },
+          { en: 'Charger', ar: '', exampleSentence: 'Plug your phone into the charger before the battery dies.', x: 12, y: 70, width: 8, height: 13 },
+          { en: 'Cushion', ar: '', exampleSentence: 'Put a colorful cushion behind your back.', x: 35, y: 35, width: 9, height: 12 },
+          { en: 'Armchair', ar: '', exampleSentence: 'Grandpa loves reading in his favorite armchair.', x: 0, y: 80, width: 27, height: 20 },
+          { en: 'Magazine', ar: '', exampleSentence: 'She flipped through a travel magazine on the table.', x: 48, y: 49, width: 7, height: 8 },
+          { en: 'Bookshelf', ar: '', exampleSentence: 'The wooden bookshelf is packed with novels and photos.', x: 67, y: 5, width: 16, height: 47 },
+          { en: 'Trash bin', ar: '', exampleSentence: 'Drop the paper wrapper into the small trash bin.', x: 46, y: 30, width: 5, height: 8 },
+          { en: 'Newspaper', ar: '', exampleSentence: 'He reads the morning newspaper with his coffee.', x: 46, y: 55, width: 7, height: 7 },
+          { en: 'Houseplant', ar: '', exampleSentence: 'Remember to water the green houseplant once a week.', x: 36, y: 15, width: 8, height: 21 },
+          { en: 'Tissue box', ar: '', exampleSentence: 'Grab a tissue from the tissue box on the table.', x: 54, y: 48, width: 5, height: 8 },
+          { en: 'Coffee table', ar: '', exampleSentence: 'Set your drinks gently on the wooden coffee table.', x: 40, y: 49, width: 19, height: 37 },
+          { en: 'Picture frame', ar: '', exampleSentence: 'We hung a family photo in a black picture frame.', x: 87, y: 3, width: 12, height: 25 },
+          { en: 'Remote control', ar: '', exampleSentence: 'Pass me the remote control to lower the volume.', x: 79, y: 58, width: 6, height: 4 },
+          { en: 'DVD case', ar: '', exampleSentence: 'Put the movie disc back inside its DVD case.', x: 83, y: 60, width: 8, height: 8 },
+          { en: 'Coaster', ar: '', exampleSentence: 'Use a coaster so your mug does not stain the wood.', x: 44, y: 61, width: 4, height: 4 }
         ]
       },
       {
         id: 'bedroom',
         levelNum: 3,
         nameEn: 'The Bedroom',
-        nameAr: 'غرفة النوم',
+        nameAr: '',
         icon: 'bed-double',
         words: [
-          { en: 'Bed', ar: 'سرير', exampleSentence: 'I make my bed every morning right after waking up.', x: 41, y: 30, width: 43, height: 44 },
-          { en: 'Pillow', ar: 'وسادة', exampleSentence: 'A soft pillow helps you get a great night of sleep.', x: 68, y: 31, width: 17, height: 25 },
-          { en: 'Blanket', ar: 'بطانية', exampleSentence: 'Pull the warm blanket up when the room gets chilly.', x: 46, y: 39, width: 17, height: 35 },
-          { en: 'Wardrobe', ar: 'دولاب ملابس', exampleSentence: 'Store all your winter coats inside the wooden wardrobe.', x: 0, y: 0, width: 29, height: 71 },
-          { en: 'Hanger', ar: 'شماعة ملابس', exampleSentence: 'Put your ironed shirt on a hanger so it stays neat.', x: 9, y: 15, width: 9, height: 10 },
-          { en: 'Mirror', ar: 'مرآة', exampleSentence: 'Check your outfit in the tall bedroom mirror.', x: 25, y: 9, width: 10, height: 42 },
-          { en: 'Nightstand', ar: 'كومودينو', exampleSentence: 'Keep a glass of water on the nightstand beside your bed.', x: 75, y: 56, width: 17, height: 30 },
-          { en: 'Table lamp', ar: 'أباجورة مكتب', exampleSentence: 'Turn off the table lamp before going to sleep.', x: 82, y: 41, width: 9, height: 21 },
-          { en: 'Alarm clock', ar: 'منبه', exampleSentence: 'Set the alarm clock for seven in the morning.', x: 80, y: 52, width: 5, height: 7 },
-          { en: 'Slippers', ar: 'شبشب منزل', exampleSentence: 'Slide your feet into warm slippers on cold mornings.', x: 59, y: 73, width: 9, height: 8 },
-          { en: 'Backpack', ar: 'حقيبة ظهر', exampleSentence: 'Pack your books into your backpack before school.', x: 28, y: 49, width: 7, height: 15 },
-          { en: 'Clothes', ar: 'ملابس', exampleSentence: 'Fold your clean clothes and put them away.', x: 9, y: 20, width: 10, height: 32 },
-          { en: 'Book', ar: 'كتاب', exampleSentence: 'I like reading a chapter of a book before bed.', x: 13, y: 84, width: 17, height: 16 },
-          { en: 'Desk', ar: 'مكتب', exampleSentence: 'She studies English at her wooden desk every evening.', x: 2, y: 62, width: 29, height: 38 },
-          { en: 'Desk chair', ar: 'كرسي مكتب', exampleSentence: 'Adjust the desk chair so your posture stays comfortable.', x: 23, y: 64, width: 18, height: 36 },
-          { en: 'Laptop', ar: 'لابتوب', exampleSentence: 'Open your laptop to join the online class.', x: 1, y: 63, width: 17, height: 25 },
-          { en: 'Notebook', ar: 'دفتر ملاحظات', exampleSentence: 'Write every new English word in your notebook.', x: 15, y: 72, width: 11, height: 13 },
-          { en: 'Pen', ar: 'قلم جاف', exampleSentence: 'Do you have a blue pen I can borrow?', x: 18, y: 74, width: 6, height: 7 },
-          { en: 'Drawer', ar: 'وحدة أدراج', exampleSentence: 'Open the top drawer to find your spare keys.', x: 80, y: 69, width: 20, height: 31 },
-          { en: 'Teddy bear', ar: 'دبدوب', exampleSentence: 'The cute teddy bear sits happily on the pillows.', x: 68, y: 37, width: 8, height: 13 },
-          { en: 'Belt', ar: 'حزام', exampleSentence: 'Hang your leather belt on the wardrobe handle.', x: 19, y: 34, width: 5, height: 28 },
-          { en: 'Socks', ar: 'جوارب', exampleSentence: 'Do not leave your socks on the bedroom floor.', x: 34, y: 55, width: 6, height: 5 },
-          { en: 'Hairbrush', ar: 'فرشاة شعر', exampleSentence: 'Brush your hair with the hairbrush every morning.', x: 84, y: 70, width: 9, height: 8 },
-          { en: 'Tissue box', ar: 'علبة مناديل', exampleSentence: 'There is a fresh tissue box on the dresser.', x: 90, y: 64, width: 9, height: 15 },
-          { en: 'Phone', ar: 'هاتف محمول', exampleSentence: 'Put your phone on silent mode at bedtime.', x: 78, y: 59, width: 5, height: 4 },
-          { en: 'Earphones', ar: 'سماعات أذن', exampleSentence: 'Listen to English podcasts with your earphones.', x: 80, y: 62, width: 7, height: 5 },
-          { en: 'Calendar', ar: 'تقويم', exampleSentence: 'Mark your exam date on the wall calendar.', x: 35, y: 3, width: 6, height: 18 },
-          { en: 'Poster', ar: 'بوستر', exampleSentence: 'He decorated his bedroom wall with an art poster.', x: 70, y: 0, width: 9, height: 17 },
-          { en: 'Guitar', ar: 'جيتار', exampleSentence: 'She practices playing the acoustic guitar every weekend.', x: 41, y: 18, width: 7, height: 27 },
-          { en: 'Dustbin', ar: 'سلة مهملات', exampleSentence: 'Empty the small dustbin next to the nightstand.', x: 74, y: 84, width: 8, height: 16 }
+          { en: 'Bed', ar: '', exampleSentence: 'I make my bed every morning right after waking up.', x: 41, y: 30, width: 43, height: 44 },
+          { en: 'Pen', ar: '', exampleSentence: 'Do you have a blue pen I can borrow?', x: 18, y: 74, width: 6, height: 7 },
+          { en: 'Book', ar: '', exampleSentence: 'I like reading a chapter of a book before bed.', x: 13, y: 84, width: 17, height: 16 },
+          { en: 'Desk', ar: '', exampleSentence: 'She studies English at her wooden desk every evening.', x: 2, y: 62, width: 29, height: 38 },
+          { en: 'Belt', ar: '', exampleSentence: 'Hang your leather belt on the wardrobe handle.', x: 19, y: 34, width: 5, height: 28 },
+          { en: 'Phone', ar: '', exampleSentence: 'Put your phone on silent mode at bedtime.', x: 78, y: 59, width: 5, height: 4 },
+          { en: 'Socks', ar: '', exampleSentence: 'Do not leave your socks on the bedroom floor.', x: 34, y: 55, width: 6, height: 5 },
+          { en: 'Mirror', ar: '', exampleSentence: 'Check your outfit in the tall bedroom mirror.', x: 25, y: 9, width: 10, height: 42 },
+          { en: 'Pillow', ar: '', exampleSentence: 'A soft pillow helps you get a great night of sleep.', x: 68, y: 31, width: 17, height: 25 },
+          { en: 'Guitar', ar: '', exampleSentence: 'She practices playing the acoustic guitar every weekend.', x: 41, y: 18, width: 7, height: 27 },
+          { en: 'Laptop', ar: '', exampleSentence: 'Open your laptop to join the online class.', x: 1, y: 63, width: 17, height: 25 },
+          { en: 'Poster', ar: '', exampleSentence: 'He decorated his bedroom wall with an art poster.', x: 70, y: 0, width: 9, height: 17 },
+          { en: 'Blanket', ar: '', exampleSentence: 'Pull the warm blanket up when the room gets chilly.', x: 46, y: 39, width: 17, height: 35 },
+          { en: 'Clothes', ar: '', exampleSentence: 'Fold your clean clothes and put them away.', x: 9, y: 20, width: 10, height: 32 },
+          { en: 'Drawer', ar: '', exampleSentence: 'Open the top drawer to find your spare keys.', x: 80, y: 69, width: 20, height: 31 },
+          { en: 'Backpack', ar: '', exampleSentence: 'Pack your books into your backpack before school.', x: 28, y: 49, width: 7, height: 15 },
+          { en: 'Notebook', ar: '', exampleSentence: 'Write every new English word in your notebook.', x: 15, y: 72, width: 11, height: 13 },
+          { en: 'Calendar', ar: '', exampleSentence: 'Mark your exam date on the wall calendar.', x: 35, y: 3, width: 6, height: 18 },
+          { en: 'Slippers', ar: '', exampleSentence: 'Slide your feet into warm slippers on cold mornings.', x: 59, y: 73, width: 9, height: 8 },
+          { en: 'Wardrobe', ar: '', exampleSentence: 'Store all your winter coats inside the wooden wardrobe.', x: 0, y: 0, width: 29, height: 71 },
+          { en: 'Hanger', ar: '', exampleSentence: 'Put your ironed shirt on a hanger so it stays neat.', x: 9, y: 15, width: 9, height: 10 },
+          { en: 'Dustbin', ar: '', exampleSentence: 'Empty the small dustbin next to the nightstand.', x: 74, y: 84, width: 8, height: 16 },
+          { en: 'Hairbrush', ar: '', exampleSentence: 'Brush your hair with the hairbrush every morning.', x: 84, y: 70, width: 9, height: 8 },
+          { en: 'Earphones', ar: '', exampleSentence: 'Listen to English podcasts with your earphones.', x: 80, y: 62, width: 7, height: 5 },
+          { en: 'Table lamp', ar: '', exampleSentence: 'Turn off the table lamp before going to sleep.', x: 82, y: 41, width: 9, height: 21 },
+          { en: 'Desk chair', ar: '', exampleSentence: 'Adjust the desk chair so your posture stays comfortable.', x: 23, y: 64, width: 18, height: 36 },
+          { en: 'Teddy bear', ar: '', exampleSentence: 'The cute teddy bear sits happily on the pillows.', x: 68, y: 37, width: 8, height: 13 },
+          { en: 'Tissue box', ar: '', exampleSentence: 'There is a fresh tissue box on the dresser.', x: 90, y: 64, width: 9, height: 15 },
+          { en: 'Nightstand', ar: '', exampleSentence: 'Keep a glass of water on the nightstand beside your bed.', x: 75, y: 56, width: 17, height: 30 },
+          { en: 'Alarm clock', ar: '', exampleSentence: 'Set the alarm clock for seven in the morning.', x: 80, y: 52, width: 5, height: 7 }
         ]
       },
       {
         id: 'bathroom',
         levelNum: 4,
         nameEn: 'The Bathroom',
-        nameAr: 'الحمام',
+        nameAr: '',
         icon: 'bath',
         words: [
-          { en: 'Bathtub', ar: 'بانيو', exampleSentence: 'Relax in a warm bathtub after a long day.', x: 51, y: 49, width: 34, height: 30 },
-          { en: 'Shower', ar: 'دش', exampleSentence: 'I take a quick shower every morning before work.', x: 54, y: 4, width: 6, height: 12 },
-          { en: 'Sink', ar: 'حوض الحمام', exampleSentence: 'Wash your face at the bathroom sink.', x: 16, y: 66, width: 21, height: 23 },
-          { en: 'Toilet', ar: 'مرحاض', exampleSentence: 'Please remember to flush the toilet.', x: 47, y: 62, width: 10, height: 20 },
-          { en: 'Bathroom mirror', ar: 'مرآة الحمام', exampleSentence: 'Wipe the steam off the bathroom mirror.', x: 0, y: 3, width: 35, height: 72 },
-          { en: 'Faucet', ar: 'حنفية', exampleSentence: 'Turn off the faucet while brushing your teeth to save water.', x: 20, y: 65, width: 6, height: 10 },
-          { en: 'Towel', ar: 'فوطة', exampleSentence: 'Dry yourself with a clean cotton towel.', x: 40, y: 44, width: 8, height: 10 },
-          { en: 'Bathrobe', ar: 'روب حمام', exampleSentence: 'Put on your cozy bathrobe right after stepping out.', x: 83, y: 20, width: 17, height: 80 },
-          { en: 'Toothbrush', ar: 'فرشاة أسنان', exampleSentence: 'Replace your toothbrush every three months.', x: 8, y: 69, width: 4, height: 11 },
-          { en: 'Toothpaste', ar: 'معجون أسنان', exampleSentence: 'Squeeze a pea-sized drop of toothpaste onto the brush.', x: 5, y: 72, width: 6, height: 10 },
-          { en: 'Soap', ar: 'صابونة', exampleSentence: 'Wash your hands thoroughly with soap and water.', x: 25, y: 62, width: 6, height: 6 },
-          { en: 'Soap dispenser', ar: 'موزع صابون سائل', exampleSentence: 'Press the soap dispenser for liquid hand soap.', x: 11, y: 67, width: 5, height: 14 },
-          { en: 'Shampoo', ar: 'شامبو', exampleSentence: 'Wash your hair with a gentle herbal shampoo.', x: 56, y: 42, width: 6, height: 9 },
-          { en: 'Toilet paper', ar: 'ورق تواليت', exampleSentence: 'Put a new roll of toilet paper on the holder.', x: 47, y: 45, width: 4, height: 9 },
-          { en: 'Shower curtain', ar: 'ستارة البانيو', exampleSentence: 'Pull the shower curtain closed so water stays inside.', x: 63, y: 1, width: 29, height: 63 },
-          { en: 'Bath mat', ar: 'دواسة حمام', exampleSentence: 'Step onto the soft bath mat so you do not slip.', x: 53, y: 73, width: 21, height: 23 },
-          { en: 'Hairdryer', ar: 'مجفف شعر', exampleSentence: 'Use the hairdryer to dry your wet hair quickly.', x: 36, y: 56, width: 9, height: 12 },
-          { en: 'Comb', ar: 'مشط', exampleSentence: 'Tidy your hair neatly using a pocket comb.', x: 12, y: 92, width: 12, height: 6 },
-          { en: 'Razor', ar: 'ماكينة حلاقة', exampleSentence: 'Rinse the razor carefully under warm water.', x: 16, y: 87, width: 8, height: 6 },
-          { en: 'Medicine box', ar: 'علبة أدوية', exampleSentence: 'Keep bandages and painkillers inside the medicine box.', x: 37, y: 27, width: 6, height: 6 },
-          { en: 'Laundry basket', ar: 'سلة غسيل', exampleSentence: 'Toss your dirty clothes into the laundry basket.', x: 73, y: 65, width: 12, height: 23 },
-          { en: 'Scale', ar: 'ميزان', exampleSentence: 'Step on the digital scale to check your weight.', x: 74, y: 86, width: 9, height: 13 },
-          { en: 'Loofah', ar: 'لوفة استحمام', exampleSentence: 'Use a soft loofah with body wash in the shower.', x: 53, y: 29, width: 6, height: 7 },
-          { en: 'Trash can', ar: 'سلة مهملات', exampleSentence: 'Drop used cotton pads into the bathroom trash can.', x: 47, y: 74, width: 5, height: 15 },
-          { en: 'Toilet brush', ar: 'فرشاة المرحاض', exampleSentence: 'Clean the bowl weekly using the toilet brush.', x: 47, y: 54, width: 4, height: 9 },
-          { en: 'Plunger', ar: 'سلاكة حوض', exampleSentence: 'Use a plunger if the drain ever gets clogged.', x: 49, y: 56, width: 4, height: 7 },
-          { en: 'Cosmetics', ar: 'مستحضرات تجميل', exampleSentence: 'Organize your daily cosmetics neatly on the vanity.', x: 28, y: 52, width: 5, height: 11 },
-          { en: 'Lotion bottle', ar: 'زجاجة لوشن', exampleSentence: 'Apply moisturizer from the lotion bottle after showering.', x: 31, y: 51, width: 4, height: 11 },
-          { en: 'Shelf', ar: 'رف', exampleSentence: 'Place extra bottles on the white wall shelf.', x: 37, y: 28, width: 11, height: 10 },
-          { en: 'Mouthwash', ar: 'غسول فم', exampleSentence: 'Rinse with mint mouthwash for fresh breath.', x: 34, y: 46, width: 4, height: 13 }
+          { en: 'Soap', ar: '', exampleSentence: 'Wash your hands thoroughly with soap and water.', x: 25, y: 62, width: 6, height: 6 },
+          { en: 'Sink', ar: '', exampleSentence: 'Wash your face at the bathroom sink.', x: 16, y: 66, width: 21, height: 23 },
+          { en: 'Comb', ar: '', exampleSentence: 'Tidy your hair neatly using a pocket comb.', x: 12, y: 92, width: 12, height: 6 },
+          { en: 'Shelf', ar: '', exampleSentence: 'Place extra bottles on the white wall shelf.', x: 37, y: 28, width: 11, height: 10 },
+          { en: 'Towel', ar: '', exampleSentence: 'Dry yourself with a clean cotton towel.', x: 40, y: 44, width: 8, height: 10 },
+          { en: 'Toilet', ar: '', exampleSentence: 'Please remember to flush the toilet.', x: 47, y: 62, width: 10, height: 20 },
+          { en: 'Shower', ar: '', exampleSentence: 'I take a quick shower every morning before work.', x: 54, y: 4, width: 6, height: 12 },
+          { en: 'Scale', ar: '', exampleSentence: 'Step on the digital scale to check your weight.', x: 74, y: 86, width: 9, height: 13 },
+          { en: 'Razor', ar: '', exampleSentence: 'Rinse the razor carefully under warm water.', x: 16, y: 87, width: 8, height: 6 },
+          { en: 'Shampoo', ar: '', exampleSentence: 'Wash your hair with a gentle herbal shampoo.', x: 56, y: 42, width: 6, height: 9 },
+          { en: 'Bathtub', ar: '', exampleSentence: 'Relax in a warm bathtub after a long day.', x: 51, y: 49, width: 34, height: 30 },
+          { en: 'Bath mat', ar: '', exampleSentence: 'Step onto the soft bath mat so you do not slip.', x: 53, y: 73, width: 21, height: 23 },
+          { en: 'Bathrobe', ar: '', exampleSentence: 'Put on your cozy bathrobe right after stepping out.', x: 83, y: 20, width: 17, height: 80 },
+          { en: 'Faucet', ar: '', exampleSentence: 'Turn off the faucet while brushing your teeth to save water.', x: 20, y: 65, width: 6, height: 10 },
+          { en: 'Trash can', ar: '', exampleSentence: 'Drop used cotton pads into the bathroom trash can.', x: 47, y: 74, width: 5, height: 15 },
+          { en: 'Hairdryer', ar: '', exampleSentence: 'Use the hairdryer to dry your wet hair quickly.', x: 36, y: 56, width: 9, height: 12 },
+          { en: 'Toothbrush', ar: '', exampleSentence: 'Replace your toothbrush every three months.', x: 8, y: 69, width: 4, height: 11 },
+          { en: 'Toothpaste', ar: '', exampleSentence: 'Squeeze a pea-sized drop of toothpaste onto the brush.', x: 5, y: 72, width: 6, height: 10 },
+          { en: 'Mouthwash', ar: '', exampleSentence: 'Rinse with mint mouthwash for fresh breath.', x: 34, y: 46, width: 4, height: 13 },
+          { en: 'Cosmetics', ar: '', exampleSentence: 'Organize your daily cosmetics neatly on the vanity.', x: 28, y: 52, width: 5, height: 11 },
+          { en: 'Toilet paper', ar: '', exampleSentence: 'Put a new roll of toilet paper on the holder.', x: 47, y: 45, width: 4, height: 9 },
+          { en: 'Medicine box', ar: '', exampleSentence: 'Keep bandages and painkillers inside the medicine box.', x: 37, y: 27, width: 6, height: 6 },
+          { en: 'Toilet brush', ar: '', exampleSentence: 'Clean the bowl weekly using the toilet brush.', x: 47, y: 54, width: 4, height: 9 },
+          { en: 'Lotion bottle', ar: '', exampleSentence: 'Apply moisturizer from the lotion bottle after showering.', x: 31, y: 51, width: 4, height: 11 },
+          { en: 'Shower curtain', ar: '', exampleSentence: 'Pull the shower curtain closed so water stays inside.', x: 63, y: 1, width: 29, height: 63 },
+          { en: 'Soap dispenser', ar: '', exampleSentence: 'Press the soap dispenser for liquid hand soap.', x: 11, y: 67, width: 5, height: 14 },
+          { en: 'Laundry basket', ar: '', exampleSentence: 'Toss your dirty clothes into the laundry basket.', x: 73, y: 65, width: 12, height: 23 },
+          { en: 'Bathroom mirror', ar: '', exampleSentence: 'Wipe the steam off the bathroom mirror.', x: 0, y: 3, width: 35, height: 72 },
+          { en: 'Loofah', ar: '', exampleSentence: 'Use a soft loofah with body wash in the shower.', x: 53, y: 29, width: 6, height: 7 },
+          { en: 'Plunger', ar: '', exampleSentence: 'Use a plunger if the drain ever gets clogged.', x: 49, y: 56, width: 4, height: 7 }
         ]
       }
     ];
 
     const UPCOMING_UNITS = [
-      { num: 2, en: 'Food & Shopping', ar: 'الطعام والتسوق', icon: 'shopping-cart', color: 'from-emerald-500 to-teal-600' },
-      { num: 3, en: 'The City', ar: 'المدينة', icon: 'building-2', color: 'from-sky-500 to-blue-600' },
-      { num: 4, en: 'Clothes & Mall', ar: 'الملابس والمول', icon: 'shirt', color: 'from-pink-500 to-rose-600' },
-      { num: 5, en: 'Work & School', ar: 'العمل والمدرسة', icon: 'briefcase', color: 'from-indigo-500 to-violet-600' },
-      { num: 6, en: 'Travel', ar: 'السفر', icon: 'plane', color: 'from-amber-500 to-orange-600' },
-      { num: 7, en: 'Nature', ar: 'الطبيعة', icon: 'trees', color: 'from-green-500 to-emerald-600' },
-      { num: 8, en: 'Health & Gym', ar: 'الصحة والجيم', icon: 'dumbbell', color: 'from-red-500 to-rose-600' },
-      { num: 9, en: 'Jobs & Tools', ar: 'المهن والأدوات', icon: 'hammer', color: 'from-slate-600 to-slate-800' },
-      { num: 10, en: 'Hobbies', ar: 'الهوايات', icon: 'palette', color: 'from-purple-500 to-fuchsia-600' }
+      { num: 2, en: 'Food & Shopping', ar: '', icon: 'shopping-cart', color: 'from-emerald-500 to-teal-600' },
+      { num: 3, en: 'The City', ar: '', icon: 'building-2', color: 'from-sky-500 to-blue-600' },
+      { num: 4, en: 'Clothes & Mall', ar: '', icon: 'shirt', color: 'from-pink-500 to-rose-600' },
+      { num: 5, en: 'Work & School', ar: '', icon: 'briefcase', color: 'from-indigo-500 to-violet-600' },
+      { num: 6, en: 'Travel', ar: '', icon: 'plane', color: 'from-amber-500 to-orange-600' },
+      { num: 7, en: 'Nature', ar: '', icon: 'trees', color: 'from-green-500 to-emerald-600' },
+      { num: 8, en: 'Health & Gym', ar: '', icon: 'dumbbell', color: 'from-red-500 to-rose-600' },
+      { num: 9, en: 'Jobs & Tools', ar: '', icon: 'hammer', color: 'from-slate-600 to-slate-800' },
+      { num: 10, en: 'Hobbies', ar: '', icon: 'palette', color: 'from-purple-500 to-fuchsia-600' }
     ];
 
     // Curated hilarious "Spot the Mistake" bank for Unit 1 Boss Exam
@@ -1358,7 +1358,7 @@
           <div class="p-3.5 flex-1 flex flex-col justify-between gap-2.5">
             <div>
               <h3 class="font-display font-bold text-base text-slate-900">${room.nameEn}</h3>
-              <p class="font-ar text-xs font-bold text-[#0D9488]" dir="rtl">${room.nameAr}</p>
+              
             </div>
             <div class="space-y-1.5">
               <div class="flex items-center justify-between text-xs font-bold text-slate-500">
@@ -1406,7 +1406,7 @@
           </div>
           <div>
             <div class="font-display font-bold text-sm text-slate-800 leading-tight">${u.en}</div>
-            <div class="font-ar text-xs font-bold text-slate-500" dir="rtl">${u.ar}</div>
+            
           </div>
         `;
         card.addEventListener('click', () => {
@@ -1505,7 +1505,7 @@
             labelHTML = `
               <div class="min-w-0">
                 <div class="font-display font-bold text-sm sm:text-base text-slate-900 truncate">${w.en}</div>
-                <div class="font-ar text-xs font-bold text-[#0D9488] truncate" dir="rtl">${w.ar}</div>
+                <div class="text-[10px] font-bold text-[#0D9488]">Easy → Hard</div>
               </div>`;
           } else if (state.difficulty === 'intermediate') {
             labelHTML = `
@@ -1517,7 +1517,7 @@
             labelHTML = `
               <div class="min-w-0">
                 <div class="font-display font-bold text-xs sm:text-sm text-[#F43F5E]">🎧 Listen &amp; Find</div>
-                <div class="font-ar text-[11px] font-bold text-slate-500" dir="rtl">استمع وابحث</div>
+                <div class="text-[11px] font-bold text-slate-500">Tap speaker</div>
               </div>`;
           }
           card.innerHTML = `
@@ -1902,7 +1902,7 @@
       const w = activeRoom.words.find(item => item.en === wordEn);
       if (!w) return;
       const c = getWordCoords(activeRoom.id, w);
-      document.getElementById('calib-selected-label').textContent = `${w.en} (${w.ar})`;
+      document.getElementById('calib-selected-label').textContent = w.en;
       document.getElementById('calib-x').value = c.x;
       document.getElementById('calib-y').value = c.y;
       document.getElementById('calib-w').value = c.width;
@@ -1925,7 +1925,7 @@
     function openSayItModal(wordObj) {
       currentSayWord = wordObj;
       document.getElementById('sayit-word-en').textContent = wordObj.en;
-      document.getElementById('sayit-word-ar').textContent = wordObj.ar;
+      const arEl = document.getElementById('sayit-word-ar'); if (arEl) { arEl.textContent = ''; arEl.classList.add('hidden'); }
       document.getElementById('sayit-example').textContent = `"${wordObj.exampleSentence}"`;
       document.getElementById('sayit-status').textContent = '';
       document.getElementById('sayit-mic-btn').classList.remove('mic-listening');
@@ -1958,16 +1958,16 @@
       mqQuestions = [
         {
           type: 'ar2en',
-          prompt: `Which English word means "${q1Word.ar}"?`,
+          prompt: q1Word.exampleSentence.replace(new RegExp(q1Word.en, 'i'), '________'),
           answer: q1Word.en,
           options: makeDistractors(q1Word).map(w => w.en)
         },
         {
           type: 'audio',
-          prompt: 'Listen carefully and choose the matching Arabic meaning:',
+          prompt: 'Listen carefully and choose the matching English word:',
           speak: q2Word.en,
-          answer: q2Word.ar,
-          options: makeDistractors(q2Word).map(w => w.ar)
+          answer: q2Word.en,
+          options: makeDistractors(q2Word).map(w => w.en)
         },
         {
           type: 'blank',
@@ -2094,7 +2094,7 @@
             <div>
               <span class="text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-full ${item.isFound ? 'bg-teal-50 text-[#0D9488]' : 'bg-slate-100 text-slate-500'}">${item.roomName}</span>
               <h3 class="font-display text-lg font-bold text-slate-900 mt-1">${item.en}</h3>
-              <p class="font-ar text-sm font-bold text-[#0D9488]" dir="rtl">${item.ar}</p>
+              
             </div>
             <button data-speak="${item.en.replace(/"/g, '&quot;')}" class="vault-speak-btn w-9 h-9 rounded-xl bg-teal-50 hover:bg-[#0D9488] text-[#0D9488] hover:text-white flex items-center justify-center shrink-0 transition" title="Listen to word">
               <i data-lucide="volume-2" class="w-4 h-4"></i>
@@ -2142,7 +2142,7 @@
             type: 'speaking',
             label: 'Speaking — Say Aloud',
             targetText: isSentence ? w.exampleSentence : w.en,
-            arHint: w.ar,
+            arHint: '',
             isSentence
           });
         } else if (fmt === 'listening') {
@@ -2153,7 +2153,7 @@
             isDictation,
             speakText: isDictation ? w.en : w.exampleSentence,
             answer: w.en,
-            arHint: w.ar,
+            arHint: '',
             options: [w.en, ...distractors.map(d => d.en)].sort(() => Math.random() - 0.5)
           });
         } else if (fmt === 'blank') {
@@ -2174,7 +2174,7 @@
             label: 'Sentence Scramble',
             answerTokens: tokens,
             scrambledTokens: scrambled,
-            arHint: `Key word: ${w.en} (${w.ar})`
+            arHint: `Key word: ${w.en}`
           });
         } else if (fmt === 'mistake') {
           const m = MISTAKE_BANK[i % MISTAKE_BANK.length];
@@ -2193,7 +2193,7 @@
             questions.push({
               type: 'speed_match',
               label: 'Speed Match (Arabic ↔ English)',
-              pairs: pairWords.map(p => ({ en: p.en, ar: p.ar }))
+              pairs: pairWords.map(p => ({ en: p.en, ar: p.exampleSentence.replace(new RegExp(p.en, 'i'), '____') }))
             });
           } else {
             const mainRoom = CURRICULUM[i % CURRICULUM.length];
@@ -2665,8 +2665,8 @@
         rightItems.forEach(p => {
           const btn = document.createElement('button');
           btn.dataset.key = p.en;
-          btn.dir = 'rtl';
-          btn.className = 'w-full p-3 rounded-xl border-2 border-slate-200 bg-white hover:border-[#0D9488] font-ar font-bold text-sm text-slate-800 transition';
+          btn.dir = 'ltr';
+          btn.className = 'w-full p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-[#0D9488] font-medium text-xs text-slate-800 text-left transition';
           btn.textContent = p.ar;
           btn.addEventListener('click', () => {
             if (btn.disabled) return;
@@ -2738,9 +2738,7 @@
         <div class="bg-white rounded-3xl border-2 ${passed ? 'border-[#0D9488]' : 'border-coral-300'} p-6 sm:p-8 shadow-lg text-center space-y-4">
           <div class="text-5xl">${passed ? '🏆' : '📚'}</div>
           <h2 class="font-display text-3xl font-bold text-slate-900">${passed ? 'Congratulations! You Passed!' : 'Keep Practicing!'}</h2>
-          <p class="font-ar text-base font-bold ${passed ? 'text-[#0D9488]' : 'text-[#F43F5E]'}" dir="rtl">
-            ${passed ? 'مبروك! اجتزت امتحان الوحدة الأولى بنجاح وفتحت الوحدة الثانية!' : 'تحتاج 70% على الأقل للنجاح — راجع قاموسك وجرب مرة أخرى!'}
-          </p>
+          
           <div class="inline-flex items-center gap-4 bg-slate-50 px-6 py-3 rounded-2xl border border-slate-200">
             <div><div class="text-xs text-slate-500 font-bold">Score</div><div class="font-display text-2xl font-bold ${passed ? 'text-[#0D9488]' : 'text-[#F43F5E]'}">${pct}%</div></div>
             <div class="w-px h-8 bg-slate-200"></div>
@@ -2818,7 +2816,7 @@
       ctx.fillStyle = '#0D9488';
       ctx.font = 'bold 34px Fredoka, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('PEEK & SPEAK  •  دوّر وانطق', W / 2, 130);
+      ctx.fillText('PEEK & SPEAK  •  Find It. Say It. Own It.', W / 2, 130);
 
       ctx.fillStyle = '#64748B';
       ctx.font = '600 20px Nunito, sans-serif';
@@ -3107,7 +3105,7 @@
       if (syncNowBtn) {
         syncNowBtn.addEventListener('click', () => {
           scheduleCloudSave(true);
-          showToast('تم حفظ ومزامنة تقدمك مع جوجل ☁️', 'success');
+          showToast('Progress synced to Google ☁️', 'success');
           closeSyncModal();
         });
       }
@@ -3126,7 +3124,7 @@
             updateHUD();
             renderWorldMap();
             closeSyncModal();
-            showToast('تم تسجيل الخروج بنجاح', 'info');
+            showToast('Signed out successfully', 'info');
           } catch (_) {}
         });
       }
@@ -3167,7 +3165,7 @@
         const gBtn = document.getElementById('game-fullscreen-btn');
         if (gBtn) {
           const span = gBtn.querySelector('span');
-          if (span) span.textContent = active ? 'تصغير' : 'ملء الشاشة';
+          if (span) span.textContent = active ? 'Exit' : 'Fullscreen';
         }
       }
 
@@ -3297,7 +3295,7 @@
       const nameEl = document.getElementById('sync-user-name');
       const emailEl = document.getElementById('sync-user-email');
       if (user) {
-        const firstName = (user.displayName || user.email || 'حسابي').split(' ')[0];
+        const firstName = (user.displayName || user.email || 'Account').split(' ')[0];
         if (label) label.textContent = firstName;
         if (icon) icon.textContent = '☁️';
         if (nameEl) nameEl.textContent = user.displayName || firstName;
@@ -3305,7 +3303,7 @@
         setAuthGateState('authenticated');
       } else {
         fbCloudLoadedUid = null;
-        if (label) label.textContent = 'دخول';
+        if (label) label.textContent = 'Sign In';
         if (icon) icon.textContent = 'G';
         setAuthGateState('signed-out');
       }
@@ -3339,21 +3337,21 @@
           if (typeof renderVault === 'function') renderVault();
           scheduleCloudSave(true);
           const first = (user.displayName || '').split(' ')[0];
-          showToast(`أهلاً ${first}! تم مزامنة كلماتك وتقدمك من جوجل ☁️`, 'success');
+          showToast(`Welcome ${first}! Progress synced from Google ☁️`, 'success');
         } else {
           scheduleCloudSave(true);
           const first = (user.displayName || '').split(' ')[0];
-          showToast(`أهلاً ${first}! تم ربط تقدمك بحساب جوجل ☁️`, 'success');
+          showToast(`Welcome ${first}! Progress linked to Google ☁️`, 'success');
         }
       } catch (err) {
-        showToast('تم تسجيل الدخول بجوجل ✓', 'info');
+        showToast('Signed in with Google ✓', 'info');
       }
     }
 
     function initFirebase() {
       try {
         if (typeof window.firebase === 'undefined') {
-          fbInitError = 'تأكدي من الإنترنت واعملي Refresh للصفحة';
+          fbInitError = 'Check your internet connection and refresh the page.';
           setAuthGateState('signed-out', fbInitError);
           return false;
         }
@@ -3370,7 +3368,7 @@
         fbAuth.getRedirectResult().catch(() => {});
         return true;
       } catch (err) {
-        fbInitError = (err && err.message) ? err.message : 'تعذر الاتصال بـ Firebase';
+        fbInitError = (err && err.message) ? err.message : 'Could not connect to Firebase.';
         return false;
       }
     }
@@ -3378,7 +3376,7 @@
     async function handleGoogleSignIn() {
       if (!fbAuth) initFirebase();
       if (!fbAuth) {
-        showToast(fbInitError || 'تأكدي من الإنترنت واعملي تحديث للصفحة', 'amber');
+        showToast(fbInitError || 'Check your internet connection and refresh.', 'amber');
         return;
       }
       try {
@@ -3394,7 +3392,7 @@
           } catch (_) {}
         }
         if (code !== 'auth/popup-closed-by-user') {
-          const msg = 'تعذر الدخول بجوجل: ' + (code || 'حاولي مرة تانية');
+          const msg = 'Google sign-in failed: ' + (code || 'Please try again');
           setAuthGateState('signed-out', msg);
           showToast(msg, 'amber');
         }
