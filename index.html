@@ -142,32 +142,65 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
   <style id="landscape-cinema-styles">
-    /* Full-width, video-like landscape layout on phones */
-    @media (orientation: landscape) and (max-height: 560px) {
+    /* Full-width, video-like landscape layout on phones WITH side-by-side Words Panel */
+    @media (orientation: landscape) and (max-height: 580px) {
       header > div {
-        height: 46px !important;
+        height: 44px !important;
         max-width: none !important;
-        padding-left: 10px !important;
-        padding-right: 10px !important;
+        padding-left: 8px !important;
+        padding-right: 8px !important;
       }
       #app-main {
         max-width: none !important;
-        padding: 6px 10px !important;
+        padding: 4px 8px !important;
       }
       #view-game {
         gap: 6px !important;
       }
       #view-game > div:first-child {
-        padding: 6px 10px !important;
-        border-radius: 14px !important;
+        padding: 4px 8px !important;
+        border-radius: 12px !important;
+      }
+      #game-stage-wrap {
+        flex-direction: row !important;
+        align-items: stretch !important;
+        gap: 8px !important;
       }
       #scene-viewport {
-        max-height: calc(100dvh - 118px) !important;
-        border-radius: 14px !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        max-height: calc(100dvh - 102px) !important;
+        border-radius: 12px !important;
+      }
+      #word-box-panel {
+        width: 195px !important;
+        flex-shrink: 0 !important;
+        max-height: calc(100dvh - 102px) !important;
+        overflow-y: auto !important;
+        padding: 8px !important;
+        border-radius: 12px !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      #word-box-panel > div:first-child {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 4px !important;
+        margin-bottom: 6px !important;
+      }
+      #word-box-panel > div:first-child > div:last-child {
+        width: 100% !important;
+      }
+      #word-box-grid {
+        grid-template-columns: 1fr !important;
+        gap: 6px !important;
+      }
+      #word-box-grid > * {
+        padding: 7px 9px !important;
       }
     }
 
-    /* Cinema Fullscreen Mode (hides top header during gameplay so 16:9 scene fills screen like a video) */
+    /* Cinema Fullscreen Mode: hides top header so Image + 4 Words fill 100% of screen side-by-side */
     body.cinema-mode header {
       display: none !important;
     }
@@ -175,11 +208,46 @@
       max-width: none !important;
       padding: 4px 8px !important;
     }
-    body.cinema-mode #scene-viewport {
-      max-height: calc(100dvh - 68px) !important;
-      margin-left: auto;
-      margin-right: auto;
+    body.cinema-mode #view-game > div:first-child {
+      padding: 4px 8px !important;
       border-radius: 12px !important;
+    }
+    body.cinema-mode #game-stage-wrap {
+      flex-direction: row !important;
+      align-items: stretch !important;
+      gap: 8px !important;
+    }
+    body.cinema-mode #scene-viewport {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      max-height: calc(100dvh - 60px) !important;
+      border-radius: 12px !important;
+    }
+    body.cinema-mode #word-box-panel {
+      width: 205px !important;
+      flex-shrink: 0 !important;
+      max-height: calc(100dvh - 60px) !important;
+      overflow-y: auto !important;
+      padding: 8px !important;
+      border-radius: 12px !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    body.cinema-mode #word-box-panel > div:first-child {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 4px !important;
+      margin-bottom: 6px !important;
+    }
+    body.cinema-mode #word-box-panel > div:first-child > div:last-child {
+      width: 100% !important;
+    }
+    body.cinema-mode #word-box-grid {
+      grid-template-columns: 1fr !important;
+      gap: 6px !important;
+    }
+    body.cinema-mode #word-box-grid > * {
+      padding: 7px 9px !important;
     }
 
     /* Keep header items cleanly visible on all phone widths */
@@ -466,7 +534,7 @@
       <!-- Main Scene + Optional Calibration Panel -->
       <div class="flex flex-col lg:flex-row gap-3">
         <!-- Photorealistic Interactive Scene Container -->
-        <div class="flex-1 flex flex-col gap-3">
+        <div id="game-stage-wrap" class="flex-1 flex flex-col gap-3">
           <div id="scene-viewport" class="relative w-full aspect-[16/9] max-h-[64vh] bg-slate-900 rounded-2xl overflow-hidden border-2 border-slate-200 shadow-inner cursor-grab active:cursor-grabbing">
             <div id="scene-transform" class="relative w-full h-full">
               <img id="scene-img" src="" alt="Room Scene" class="w-full h-full object-fill select-none pointer-events-none block" draggable="false" />
@@ -490,7 +558,7 @@
           </div>
 
           <!-- BOTTOM WORD BOX (4 Active Target Words) -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm">
+          <div id="word-box-panel" class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm">
             <div class="flex items-center justify-between mb-2">
               <div class="flex items-center gap-2">
                 <span class="text-xs font-extrabold uppercase tracking-wide text-slate-500">Find These 4 Items</span>
@@ -1012,66 +1080,99 @@
     // 3. WEB AUDIO API SOUND EFFECTS & WEB SPEECH API (TTS + STT)
     // =========================================================================
     let audioCtx = null;
+    let cachedVoices = [];
+    if ('speechSynthesis' in window) {
+      const refreshVoices = () => {
+        try { cachedVoices = window.speechSynthesis.getVoices() || []; } catch (_) {}
+      };
+      refreshVoices();
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+
     function getAudioCtx() {
       if (!audioCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (AC) audioCtx = new AC();
       }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
       return audioCtx;
     }
+
+    // Unlock Web Audio & Speech on first user touch/click (required on Android Chrome)
+    function unlockMobileAudio() {
+      try {
+        const ctx = getAudioCtx();
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        if (ctx) {
+          const buf = ctx.createBuffer(1, 1, 22050);
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          src.connect(ctx.destination);
+          src.start(0);
+        }
+      } catch (_) {}
+    }
+    window.addEventListener('pointerdown', unlockMobileAudio, { once: true, passive: true });
+    window.addEventListener('touchstart', unlockMobileAudio, { once: true, passive: true });
 
     function playSFX(type) {
       if (state.muted) return;
       const ctx = getAudioCtx();
       if (!ctx) return;
-      const now = ctx.currentTime;
 
-      if (type === 'correct') {
-        [523.25, 659.25, 783.99].forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now + i * 0.07);
-          gain.gain.setValueAtTime(0.14, now + i * 0.07);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.25);
-          osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(now + i * 0.07); osc.stop(now + i * 0.07 + 0.26);
-        });
-      } else if (type === 'wrong') {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(190, now);
-        osc.frequency.linearRampToValueAtTime(140, now + 0.18);
-        gain.gain.setValueAtTime(0.14, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(now); osc.stop(now + 0.23);
-      } else if (type === 'hint') {
-        [440, 880].forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now + i * 0.09);
-          gain.gain.setValueAtTime(0.12, now + i * 0.09);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.28);
-          osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(now + i * 0.09); osc.stop(now + i * 0.09 + 0.29);
-        });
-      } else if (type === 'fanfare') {
-        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+      const triggerNotes = () => {
+        const now = ctx.currentTime + 0.01;
+        if (type === 'correct') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.065);
+            gain.gain.setValueAtTime(0.28, now + i * 0.065);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.28);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now + i * 0.065); osc.stop(now + i * 0.065 + 0.3);
+          });
+        } else if (type === 'wrong') {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, now + i * 0.11);
-          gain.gain.setValueAtTime(0.16, now + i * 0.11);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.45);
+          osc.frequency.setValueAtTime(200, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.18);
+          gain.gain.setValueAtTime(0.24, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
           osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(now + i * 0.11); osc.stop(now + i * 0.11 + 0.46);
-        });
+          osc.start(now); osc.stop(now + 0.24);
+        } else if (type === 'hint') {
+          [440, 880].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.09);
+            gain.gain.setValueAtTime(0.22, now + i * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.28);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now + i * 0.09); osc.stop(now + i * 0.09 + 0.3);
+          });
+        } else if (type === 'fanfare') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.11);
+            gain.gain.setValueAtTime(0.26, now + i * 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.45);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now + i * 0.11); osc.stop(now + i * 0.11 + 0.47);
+          });
+        }
+      };
+
+      if (ctx.state === 'suspended') {
+        ctx.resume().then(triggerNotes).catch(() => {});
+      } else {
+        triggerNotes();
       }
     }
 
@@ -1081,14 +1182,26 @@
         return;
       }
       try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = state.accent;
-        utter.rate = rate;
-        const voices = window.speechSynthesis.getVoices();
-        const preferred = voices.find(v => v.lang.startsWith(state.accent)) || voices.find(v => v.lang.startsWith('en'));
-        if (preferred) utter.voice = preferred;
-        window.speechSynthesis.speak(utter);
+        const synth = window.speechSynthesis;
+        const doSpeak = () => {
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = state.accent || 'en-US';
+          utter.rate = rate;
+          utter.volume = 1.0;
+          const voices = (cachedVoices && cachedVoices.length) ? cachedVoices : (synth.getVoices() || []);
+          const preferred = voices.find(v => v.lang && v.lang.startsWith(utter.lang)) || voices.find(v => v.lang && v.lang.startsWith('en'));
+          if (preferred) utter.voice = preferred;
+          window._activeUtter = utter;
+          if (synth.paused) synth.resume();
+          synth.speak(utter);
+        };
+
+        if (synth.speaking || synth.pending) {
+          synth.cancel();
+          setTimeout(doSpeak, 65);
+        } else {
+          doSpeak();
+        }
       } catch (e) {}
     }
 
