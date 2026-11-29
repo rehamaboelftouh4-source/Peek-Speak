@@ -1,7 +1,7 @@
 {
-  "name": "Peek & Speak - دوّر وانطق",
+  "name": "Peek & Speak",
   "short_name": "Peek & Speak",
-  "description": "تطبيق تفاعلي لتعلم الإنجليزية — دوّر، انطق، واحفظ من غير ملل",
+  "description": "Interactive English Learning — Find It. Say It. Own It.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
