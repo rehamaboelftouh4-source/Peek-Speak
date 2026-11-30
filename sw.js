@@ -1,7 +1,5 @@
-const CACHE_NAME = 'peek-speak-pwa-v18';
-const ASSETS = [
-  './',
-  './index.html',
+const CACHE_NAME = 'peek-speak-pwa-v20';
+const CORE_ASSETS = [
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
@@ -9,7 +7,7 @@ const ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {})
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {})
   );
   self.skipWaiting();
 });
@@ -32,10 +30,10 @@ self.addEventListener('fetch', (event) => {
       .then((response) => {
         if (response && response.status === 200) {
           const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
         }
         return response;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./')))
   );
 });

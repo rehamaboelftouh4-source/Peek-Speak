@@ -1,19 +1,20 @@
 {
+  "id": "./",
   "name": "Peek & Speak",
   "short_name": "Peek & Speak",
   "description": "Interactive English Learning — Find It. Say It. Own It.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
-  "display": "fullscreen",
+  "display": "standalone",
   "orientation": "any",
-  "background_color": "#F8FAFC",
+  "background_color": "#0D9488",
   "theme_color": "#0D9488",
   "icons": [
     {
       "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "icon-512.png",
@@ -21,9 +22,5 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ],
-  "display_override": [
-    "fullscreen",
-    "standalone"
   ]
 }
