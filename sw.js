@@ -1,4 +1,4 @@
-const CACHE_NAME = 'peek-speak-pwa-v13';
+const CACHE_NAME = 'peek-speak-pwa-v17';
 const ASSETS = [
   './',
   './index.html',
