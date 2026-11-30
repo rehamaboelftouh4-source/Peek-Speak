@@ -2180,11 +2180,20 @@ const CURRICULUM = [
     let currentAppView = 'map';
     let allowAppExit = false;
 
+    let navGuardArmed = false;
     function pushNavGuard(tag) {
       try {
-        history.pushState({ peekNav: tag || 'guard', ts: Date.now() }, '');
+        history.pushState({ peekNav: tag || 'guard', ts: Date.now() }, '', '#peek-' + (tag || 'home'));
       } catch (_) {}
     }
+    function armBackGuardOnGesture() {
+      if (navGuardArmed) return;
+      navGuardArmed = true;
+      pushNavGuard('home');
+    }
+    window.addEventListener('pointerdown', armBackGuardOnGesture, { once: true, passive: true });
+    window.addEventListener('touchstart', armBackGuardOnGesture, { once: true, passive: true });
+    window.addEventListener('click', armBackGuardOnGesture, { once: true, passive: true });
 
     function openExitModal() {
       const m = document.getElementById('exit-confirm-modal');
@@ -4450,7 +4459,10 @@ const CURRICULUM = [
       });
 
       const stayBtn = document.getElementById('exit-stay-btn');
-      if (stayBtn) stayBtn.addEventListener('click', closeExitModal);
+      if (stayBtn) stayBtn.addEventListener('click', () => {
+        closeExitModal();
+        pushNavGuard('home');
+      });
       const confirmExitBtn = document.getElementById('exit-confirm-btn');
       if (confirmExitBtn) {
         confirmExitBtn.addEventListener('click', () => {
