@@ -1774,7 +1774,7 @@ const CURRICULUM = [
         }`;
       });
       document.body.classList.toggle('in-game-view', view === 'game');
-      if (view !== 'game') { document.body.classList.remove('cinema-mode'); document.body.classList.remove('topbar-hidden'); }
+      if (view !== 'game') { document.body.classList.remove('cinema-mode'); document.body.classList.remove('topbar-hidden'); if (typeof exitGameLandscapeFullscreen === 'function') exitGameLandscapeFullscreen(); }
       if (view === 'map') renderWorldMap();
       if (view === 'vault') renderVault();
       if (view === 'exam') renderExamLobby();
@@ -1929,7 +1929,9 @@ const CURRICULUM = [
       calibSelectedWord = activeRoom.words[0].en;
       switchView('game');
       document.body.classList.add('topbar-hidden');
+      enterGameLandscapeFullscreen();
       requestAnimationFrame(() => resetZoomPan(true));
+      setTimeout(() => resetZoomPan(true), 380);
 
       document.getElementById('game-room-title').textContent = activeRoom.nameEn;
       document.getElementById('game-room-ar').textContent = activeRoom.nameAr;
@@ -3743,7 +3745,39 @@ const CURRICULUM = [
         });
       }
 
-      // Fullscreen & Landscape Video Mode Controller
+      // Auto-rotate to Fullscreen Landscape immediately on Play Level / Start Playing
+      async function enterGameLandscapeFullscreen() {
+        document.body.classList.add('cinema-mode', 'topbar-hidden');
+        try {
+          const el = document.documentElement;
+          if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+            if (el.requestFullscreen) await el.requestFullscreen({ navigationUI: 'hide' });
+            else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+          }
+        } catch (_) {}
+        try {
+          if (screen.orientation && screen.orientation.lock) {
+            await screen.orientation.lock('landscape');
+          }
+        } catch (_) {}
+      }
+
+      async function exitGameLandscapeFullscreen() {
+        try {
+          if (screen.orientation && screen.orientation.unlock) {
+            screen.orientation.unlock();
+          }
+        } catch (_) {}
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            await document.exitFullscreen();
+          } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+            await document.webkitExitFullscreen();
+          }
+        } catch (_) {}
+      }
+
+            // Fullscreen & Landscape Video Mode Controller
       async function toggleVideoFullscreen(forceEnter) {
         const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
         const isCinema = document.body.classList.contains('cinema-mode');
