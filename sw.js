@@ -1,4 +1,4 @@
-const CACHE_NAME = 'peek-speak-pwa-v20';
+const CACHE_NAME = 'peek-speak-pwa-v24';
 const CORE_ASSETS = [
   './manifest.json',
   './icon-192.png',
