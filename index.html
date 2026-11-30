@@ -414,6 +414,22 @@
       </div>
     </div>
   </header>
+  
+  <!-- Native Android Back Exit Confirmation Modal -->
+  <div id="exit-confirm-modal" class="fixed inset-0 z-[150] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4" dir="rtl">
+    <div class="bg-white rounded-3xl max-w-xs w-full p-6 shadow-2xl border border-slate-200 text-center font-ar space-y-4">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl border border-amber-100">🚪</div>
+      <div>
+        <h3 class="font-extrabold text-slate-900 text-base">هل أنت متأكد أنك تريد الخروج؟</h3>
+        <p class="text-xs text-slate-500 mt-1">تقدمك محفوظ تلقائياً على حسابك.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button id="exit-stay-btn" class="py-2.5 rounded-xl bg-[#0D9488] hover:bg-teal-700 text-white font-extrabold text-sm transition">بقاء في اللعبة</button>
+        <button id="exit-confirm-btn" class="py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-extrabold text-sm transition">نعم، خروج</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Google Account Sync Modal -->
   <div id="google-sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4" dir="rtl">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 font-ar">
@@ -2161,7 +2177,29 @@ const CURRICULUM = [
     // 5. VIEW ROUTING
     // =========================================================================
     let currentView = 'map';
-    function switchView(view) {
+    let currentAppView = 'map';
+    let allowAppExit = false;
+
+    function pushNavGuard(tag) {
+      try {
+        history.pushState({ peekNav: tag || 'guard', ts: Date.now() }, '');
+      } catch (_) {}
+    }
+
+    function openExitModal() {
+      const m = document.getElementById('exit-confirm-modal');
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    }
+    function closeExitModal() {
+      const m = document.getElementById('exit-confirm-modal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    }
+
+    function switchView(view, fromPopState = false) {
+      currentAppView = view;
+      if (!fromPopState && view !== 'map') {
+        pushNavGuard(view);
+      }
       currentView = view;
       ['map', 'game', 'vault', 'exam'].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
@@ -4366,8 +4404,65 @@ const CURRICULUM = [
       }
       renderFeedbackHistory();
 
+      // Android Back Button Step-by-Step Navigation + Exit Confirmation
+      pushNavGuard('root');
+      window.addEventListener('popstate', () => {
+        if (allowAppExit) return;
+
+        const exitModal = document.getElementById('exit-confirm-modal');
+        if (exitModal && !exitModal.classList.contains('hidden')) {
+          closeExitModal();
+          pushNavGuard('map');
+          return;
+        }
+
+        const sayModal = document.getElementById('sayit-modal');
+        if (sayModal && !sayModal.classList.contains('hidden')) {
+          closeSayItModal();
+          pushNavGuard(currentAppView);
+          return;
+        }
+
+        const syncM = document.getElementById('google-sync-modal');
+        if (syncM && !syncM.classList.contains('hidden')) {
+          closeSyncModal();
+          pushNavGuard(currentAppView);
+          return;
+        }
+
+        const mqM = document.getElementById('miniquiz-modal');
+        if (mqM && !mqM.classList.contains('hidden')) {
+          mqM.classList.add('hidden');
+          pushNavGuard(currentAppView);
+          return;
+        }
+
+        // If inside a room, vault, or exam -> go back 1 step to the World Map!
+        if (currentAppView !== 'map') {
+          switchView('map', true);
+          pushNavGuard('map');
+          return;
+        }
+
+        // Already on main Map -> ask before exiting the app!
+        pushNavGuard('map');
+        openExitModal();
+      });
+
+      const stayBtn = document.getElementById('exit-stay-btn');
+      if (stayBtn) stayBtn.addEventListener('click', closeExitModal);
+      const confirmExitBtn = document.getElementById('exit-confirm-btn');
+      if (confirmExitBtn) {
+        confirmExitBtn.addEventListener('click', () => {
+          allowAppExit = true;
+          closeExitModal();
+          try { window.close(); } catch (_) {}
+          try { history.go(-2); } catch (_) {}
+        });
+      }
+
       initFirebase();
-      switchView('map');
+      switchView('map', true);
     }
 
     // =========================================================================
